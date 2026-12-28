@@ -23,6 +23,9 @@ pnpm-debug.log*
 !.env.example
 *.jks
 *.keystore
+*.p12
+keystore.properties
+src-tauri/gen/android/keystore.properties
 
 # Editor & OS
 .DS_Store
