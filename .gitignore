@@ -1,0 +1,39 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+.vite/
+
+# Testing
+coverage/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment, Secrets & Signing Keys
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local planning docs (not committed)
+specs/**/plan.md
+specs/**/tasks.md
