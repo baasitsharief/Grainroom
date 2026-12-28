@@ -1,4 +1,4 @@
-import Database from '@tauri-apps/plugin-sql';
+import { invoke } from '@tauri-apps/api/core';
 import {
   BaseDirectory,
   exists,
@@ -7,13 +7,13 @@ import {
   remove,
   writeFile,
 } from '@tauri-apps/plugin-fs';
-import type { PresetV1 } from '../types/preset';
+import { sanitizePreset, type PresetV1 } from '../types/preset';
 import type { EditState, StudioPhoto } from '../types/studio';
 import type { StudioStorageAdapter } from './studioLibrary';
 
-const SQLITE_DB_URL = 'sqlite:grainroom.db';
 const PHOTOS_DIR = 'media/photos';
 const THUMBS_DIR = 'media/thumbnails';
+const SAFE_STORAGE_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
 
 interface PhotoRow {
   id: string;
@@ -32,7 +32,6 @@ interface PresetRow {
   payload_json: string;
 }
 
-let dbPromise: Promise<Database> | null = null;
 let dirsReady = false;
 
 async function ensureMediaDirs(): Promise<void> {
@@ -42,42 +41,19 @@ async function ensureMediaDirs(): Promise<void> {
   dirsReady = true;
 }
 
-async function getSqliteDb(): Promise<Database> {
-  if (!dbPromise) {
-    dbPromise = (async () => {
-      await ensureMediaDirs();
-      const db = await Database.load(SQLITE_DB_URL);
-      await db.execute(`
-        CREATE TABLE IF NOT EXISTS photos (
-          id TEXT PRIMARY KEY,
-          name TEXT NOT NULL,
-          mime_type TEXT NOT NULL DEFAULT 'image/jpeg',
-          width INTEGER NOT NULL,
-          height INTEGER NOT NULL,
-          created_at INTEGER NOT NULL,
-          updated_at INTEGER NOT NULL,
-          edit_state_json TEXT NOT NULL
-        );
-      `);
-      await db.execute(`
-        CREATE TABLE IF NOT EXISTS presets (
-          id TEXT PRIMARY KEY,
-          source TEXT NOT NULL,
-          payload_json TEXT NOT NULL
-        );
-      `);
-      return db;
-    })();
+function assertSafeStorageId(id: string): string {
+  if (!SAFE_STORAGE_ID_RE.test(id)) {
+    throw new Error(`Invalid storage id: "${id}"`);
   }
-  return dbPromise;
+  return id;
 }
 
 function photoBlobPath(id: string): string {
-  return `${PHOTOS_DIR}/${id}.bin`;
+  return `${PHOTOS_DIR}/${assertSafeStorageId(id)}.bin`;
 }
 
 function thumbBlobPath(id: string): string {
-  return `${THUMBS_DIR}/${id}.bin`;
+  return `${THUMBS_DIR}/${assertSafeStorageId(id)}.bin`;
 }
 
 async function writeBlobFile(path: string, blob: Blob): Promise<void> {
@@ -102,8 +78,8 @@ async function removeBlobFile(path: string): Promise<void> {
 /**
  * Native Tauri v2 local-only storage adapter:
  * - Metadata, edit states, Recipes, and AI-cached presets in SQLite (`grainroom.db`)
- * - Photo & thumbnail binary blobs in AppData (`media/photos`, `media/thumbnails`)
- * Completely outside browser/WebView cache so data survives restarts & cache clears.
+ *   via scoped Rust commands (`db_*`) — zero raw SQL exposed to the WebView.
+ * - Photo & thumbnail binary blobs in scoped AppData (`media/photos`, `media/thumbnails`).
  */
 export function createTauriStorageAdapter(): StudioStorageAdapter {
   return {
@@ -113,89 +89,114 @@ export function createTauriStorageAdapter(): StudioStorageAdapter {
     },
 
     async listPhotos(): Promise<StudioPhoto[]> {
-      const db = await getSqliteDb();
-      const rows = await db.select<PhotoRow[]>(
-        'SELECT id, name, mime_type, width, height, created_at, updated_at, edit_state_json FROM photos ORDER BY created_at DESC'
-      );
-      return rows.map((row) => ({
-        id: row.id,
-        name: row.name,
-        mimeType: row.mime_type,
-        width: row.width,
-        height: row.height,
-        createdAt: row.created_at,
-        updatedAt: row.updated_at,
-        editState: JSON.parse(row.edit_state_json) as EditState,
-      }));
+      await ensureMediaDirs();
+      const rows = await invoke<PhotoRow[]>('db_list_photos');
+      const photos: StudioPhoto[] = [];
+      for (const row of rows) {
+        try {
+          if (!SAFE_STORAGE_ID_RE.test(row.id)) continue;
+          const editState = JSON.parse(row.edit_state_json) as EditState;
+          photos.push({
+            id: row.id,
+            name: row.name,
+            mimeType: row.mime_type,
+            width: row.width,
+            height: row.height,
+            createdAt: row.created_at,
+            updatedAt: row.updated_at,
+            editState,
+          });
+        } catch (err) {
+          console.error('Skipping corrupted photo row:', row.id, err);
+        }
+      }
+      return photos;
     },
 
     async savePhoto(meta: StudioPhoto, originalBlob: Blob, thumbnailBlob: Blob): Promise<void> {
-      const db = await getSqliteDb();
+      await ensureMediaDirs();
+      assertSafeStorageId(meta.id);
       await writeBlobFile(photoBlobPath(meta.id), originalBlob);
       await writeBlobFile(thumbBlobPath(meta.id), thumbnailBlob);
-      await db.execute(
-        `INSERT OR REPLACE INTO photos (id, name, mime_type, width, height, created_at, updated_at, edit_state_json)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-        [
-          meta.id,
-          meta.name,
-          meta.mimeType,
-          meta.width,
-          meta.height,
-          meta.createdAt,
-          meta.updatedAt,
-          JSON.stringify(meta.editState),
-        ]
-      );
+      const row: PhotoRow = {
+        id: meta.id,
+        name: meta.name,
+        mime_type: meta.mimeType,
+        width: meta.width,
+        height: meta.height,
+        created_at: meta.createdAt,
+        updated_at: meta.updatedAt,
+        edit_state_json: JSON.stringify(meta.editState),
+      };
+      await invoke('db_save_photo', { photo: row });
     },
 
     async updatePhotoEditState(id: string, editState: EditState, updatedAt: number): Promise<void> {
-      const db = await getSqliteDb();
-      await db.execute(
-        'UPDATE photos SET edit_state_json = $1, updated_at = $2 WHERE id = $3',
-        [JSON.stringify(editState), updatedAt, id]
-      );
+      await ensureMediaDirs();
+      assertSafeStorageId(id);
+      await invoke('db_update_photo_edit_state', {
+        id,
+        editStateJson: JSON.stringify(editState),
+        updatedAt,
+      });
     },
 
     async getPhotoBlob(id: string): Promise<Blob | undefined> {
-      await getSqliteDb();
+      await ensureMediaDirs();
       return readBlobFile(photoBlobPath(id));
     },
 
     async getThumbnailBlob(id: string): Promise<Blob | undefined> {
-      await getSqliteDb();
+      await ensureMediaDirs();
       return readBlobFile(thumbBlobPath(id));
     },
 
     async deletePhotos(ids: string[]): Promise<void> {
       if (ids.length === 0) return;
-      const db = await getSqliteDb();
-      for (const id of ids) {
-        await db.execute('DELETE FROM photos WHERE id = $1', [id]);
+      await ensureMediaDirs();
+      const safeIds = ids.map(assertSafeStorageId);
+      await invoke('db_delete_photos', { ids: safeIds });
+      for (const id of safeIds) {
         await removeBlobFile(photoBlobPath(id));
         await removeBlobFile(thumbBlobPath(id));
       }
     },
 
     async listStoredPresets(): Promise<PresetV1[]> {
-      const db = await getSqliteDb();
-      const rows = await db.select<PresetRow[]>(
-        'SELECT id, source, payload_json FROM presets'
-      );
-      return rows.map((row) => JSON.parse(row.payload_json) as PresetV1);
+      await ensureMediaDirs();
+      const rows = await invoke<PresetRow[]>('db_list_presets');
+      const presets: PresetV1[] = [];
+      for (const row of rows) {
+        try {
+          const parsed = JSON.parse(row.payload_json) as unknown;
+          const fallbackSource =
+            row.source === 'bundled' || row.source === 'ai_cached' || row.source === 'user_custom'
+              ? row.source
+              : 'user_custom';
+          const clean = sanitizePreset(parsed, fallbackSource);
+          if (clean) presets.push(clean);
+        } catch (err) {
+          console.error('Skipping corrupted preset row:', row.id, err);
+        }
+      }
+      return presets;
     },
 
     async savePreset(preset: PresetV1): Promise<void> {
-      const db = await getSqliteDb();
-      await db.execute(
-        'INSERT OR REPLACE INTO presets (id, source, payload_json) VALUES ($1, $2, $3)',
-        [preset.id, preset.source, JSON.stringify(preset)]
-      );
+      await ensureMediaDirs();
+      assertSafeStorageId(preset.id);
+      const row: PresetRow = {
+        id: preset.id,
+        source: preset.source,
+        payload_json: JSON.stringify(preset),
+      };
+      await invoke('db_save_preset', { preset: row });
     },
 
     async deletePreset(id: string): Promise<void> {
-      const db = await getSqliteDb();
-      await db.execute('DELETE FROM presets WHERE id = $1', [id]);
+      await ensureMediaDirs();
+      assertSafeStorageId(id);
+      await invoke('db_delete_preset', { id });
     },
   };
 }

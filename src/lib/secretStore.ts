@@ -1,12 +1,15 @@
 import { invoke } from '@tauri-apps/api/core';
 
 export const GEMINI_API_KEY_NAME = 'grainroom_gemini_api_key';
+const SESSION_ONLY_PREF_KEY = 'grainroom_secret_session_only';
+
+export type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 /**
  * Platform-agnostic secret storage interface.
  * - Tauri v2 Desktop: OS Keychain / Windows Credential Manager / Secret Service via Rust `keyring`
- * - Tauri v2 Android: App-private file inside `app_data_dir/secrets` (ready for Android Keystore bridge)
- * - Browser dev/PWA mode: localStorage fallback
+ * - Tauri v2 Android: Android Keystore (AES-256-GCM) via `KeystoreHelper` JNI bridge
+ * - Browser dev/PWA mode: localStorage (default) or sessionStorage (when session-only mode is enabled)
  */
 export interface SecretStore {
   readonly backend: 'browser' | 'native';
@@ -19,26 +22,56 @@ export function isTauriRuntime(): boolean {
   return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 }
 
+export function getBrowserSessionOnlyPref(
+  local: StorageLike | undefined = typeof localStorage !== 'undefined' ? localStorage : undefined
+): boolean {
+  return local?.getItem(SESSION_ONLY_PREF_KEY) === 'true';
+}
+
+export function setBrowserSessionOnlyPref(
+  sessionOnly: boolean,
+  local: StorageLike | undefined = typeof localStorage !== 'undefined' ? localStorage : undefined
+): void {
+  if (!local) return;
+  if (sessionOnly) {
+    local.setItem(SESSION_ONLY_PREF_KEY, 'true');
+  } else {
+    local.removeItem(SESSION_ONLY_PREF_KEY);
+  }
+}
+
 export function createBrowserSecretStore(
-  storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | undefined =
-    typeof localStorage !== 'undefined' ? localStorage : undefined
+  local: StorageLike | undefined = typeof localStorage !== 'undefined' ? localStorage : undefined,
+  session: StorageLike | undefined = typeof sessionStorage !== 'undefined'
+    ? sessionStorage
+    : undefined
 ): SecretStore {
   return {
     backend: 'browser',
     async get(key) {
-      return storage?.getItem(key) ?? '';
+      return getBrowserSessionOnlyPref(local)
+        ? (session?.getItem(key) ?? '')
+        : (local?.getItem(key) ?? session?.getItem(key) ?? '');
     },
     async set(key, value) {
-      if (!storage) return;
       const trimmed = value.trim();
-      if (trimmed) {
-        storage.setItem(key, trimmed);
+      const useSession = getBrowserSessionOnlyPref(local);
+      if (!trimmed) {
+        local?.removeItem(key);
+        session?.removeItem(key);
+        return;
+      }
+      if (useSession) {
+        session?.setItem(key, trimmed);
+        local?.removeItem(key);
       } else {
-        storage.removeItem(key);
+        local?.setItem(key, trimmed);
+        session?.removeItem(key);
       }
     },
     async remove(key) {
-      storage?.removeItem(key);
+      local?.removeItem(key);
+      session?.removeItem(key);
     },
   };
 }

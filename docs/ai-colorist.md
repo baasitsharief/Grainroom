@@ -46,7 +46,7 @@ export const GEMINI_MODELS = ['gemini-helium', 'gemini-4-hydrogen'] as const;
 
 - The user's selected model is stored in `localStorage` under `grainroom_gemini_model`.
 - The optional **Analyze photo** preference is stored in `localStorage` under `grainroom_gemini_analyze_photo` (defaults to `false`, text-only).
-- `compilePrompt(prompt, image?)` calls `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key=...`.
+- `compilePrompt(prompt, image?)` calls `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` with the API key sent in the `x-goog-api-key` header.
 - When **Analyze photo** is enabled:
   - `EditorView` encodes a resized **512px max-edge JPEG** via `createInlineJpegPayload()` in [`src/lib/imageUtils.ts`](../src/lib/imageUtils.ts).
   - `resolvePromptPreset()` skips Tier 1 / Tier 2 keyword short-circuiting so Gemini actually analyzes the attached photo alongside the prompt.
@@ -66,14 +66,14 @@ Requests pass `responseMimeType: 'application/json'` and `responseSchema: PRESET
 
 ### API Key Verification
 
-`verifyGeminiApiKey(apiKey)` performs a lightweight `GET /v1beta/models?key=...` request from [`SettingsModal`](../src/components/SettingsModal.tsx)'s **Test** button and reports whether the key is valid or surfaces the parsed error message.
+`verifyGeminiApiKey(apiKey)` performs a lightweight `GET /v1beta/models` request (using the `x-goog-api-key` header) from [`SettingsModal`](../src/components/SettingsModal.tsx)'s **Test** button and reports whether the key is valid or surfaces the parsed error message (without echoing raw non-JSON upstream bodies).
 
 ## Key Storage (`SecretStore`)
 
 Managed by [`src/lib/secretStore.ts`](../src/lib/secretStore.ts) under key name `grainroom_gemini_api_key`:
 
-- **Browser / PWA:** `localStorage`.
+- **Browser / PWA:** `localStorage` by default, or `sessionStorage` when the user enables **Session only** in `SettingsModal`.
 - **Tauri Desktop:** OS credential store via Rust `keyring` (`com.grainroom.editor` service).
-- **Tauri Android:** App-private file inside `app_data_dir/secrets`.
+- **Tauri Android:** Native Android Keystore AES-256-GCM encryption via `KeystoreHelper.kt` JNI bridge (`grainroom_secure_prefs`).
 
 The editor functions fully offline without a key configured.

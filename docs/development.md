@@ -20,7 +20,7 @@ Grainroom/
 │   ├── index.css              # Tailwind v4 + dark theme & custom slider styles
 │   └── main.tsx               # React entry point
 ├── src-tauri/                 # Tauri v2 Rust shell, capabilities, config, Android gen
-├── tests/                     # Vitest unit tests (9 files, 36 tests)
+├── tests/                     # Vitest unit tests (9 files, 40 tests)
 ├── docs/                      # Implementation documentation
 ├── index.html
 ├── package.json
@@ -59,7 +59,7 @@ Grainroom/
 | [`AiPromptPanel`](../src/components/AiPromptPanel.tsx) | Vibe prompt input, example chips, Gemini model selector, tier status badge |
 | [`SliderRow`](../src/components/SliderRow.tsx) & [`EditableValue`](../src/components/EditableValue.tsx) | Touch-friendly dark range slider paired with click-to-type numeric readout |
 | [`HorizontalScrollStrip`](../src/components/HorizontalScrollStrip.tsx) | Horizontal scroll container converting vertical wheel to horizontal scroll, with desktop left/right buttons |
-| [`SettingsModal`](../src/components/SettingsModal.tsx) | Optional BYOK Gemini API key input, live **Test** verification button, and platform-aware storage note |
+| [`SettingsModal`](../src/components/SettingsModal.tsx) | Optional BYOK Gemini API key input, live **Test** verification button, browser session-only toggle, and platform-aware storage note |
 | [`ExportModal`](../src/components/ExportModal.tsx) | JPEG/PNG toggle, JPEG quality slider (`50%–100%`), full-res GPU export trigger |
 
 ## Testing
@@ -74,8 +74,8 @@ Tests run in Vitest's Node environment (`tests/**/*.test.ts`, configured in `vit
 | `tests/history.test.ts` | 2 | Discrete undo/redo and continuous drag coalescing |
 | `tests/geometry.test.ts` | 7 | Aspect presets, rotated dimensions, crop drag bounds & aspect locking |
 | `tests/presetResolver.test.ts` | 5 | Token normalization, scoring, 3-tier resolution with and without provider |
-| `tests/geminiProvider.test.ts` | 5 | Structured output request, clamping, 404 model fallback, key verification |
-| `tests/secretStore.test.ts` | 1 | Browser secret store get/set/trim/remove |
+| `tests/geminiProvider.test.ts` | 7 | Structured output request, clamping, 404 model fallback, image payload, `x-goog-api-key` header verification, safe non-JSON errors |
+| `tests/secretStore.test.ts` | 2 | Browser secret store get/set/trim/remove and `sessionStorage` session-only mode |
 | `tests/studioLibrary.test.ts` | 2 | Library import/delete/copy/paste/backup flows with mock adapters |
 
 Run `npm test` before submitting changes, and `npm run build` to verify TypeScript strict mode (`noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`).

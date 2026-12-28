@@ -36,9 +36,11 @@ Offline asset caching is configured via `vite-plugin-pwa` (Workbox `autoUpdate`)
 
 ## Tauri v2 Native Storage (SQLite + AppData)
 
-Implemented in [`src/lib/tauriStorage.ts`](../src/lib/tauriStorage.ts) using `@tauri-apps/plugin-sql` and `@tauri-apps/plugin-fs`. Data lives outside the WebView cache so it survives restarts and cache clears.
+Implemented in [`src/lib/tauriStorage.ts`](../src/lib/tauriStorage.ts) using scoped Rust `sqlx` commands and `@tauri-apps/plugin-fs`. Data lives outside the WebView cache so it survives restarts and cache clears, and zero raw SQL permissions are exposed to the WebView.
 
-### SQLite Database (`sqlite:grainroom.db`)
+### SQLite Database (`grainroom.db`)
+
+Managed exclusively in Rust (`src-tauri/src/lib.rs`) via `sqlx::SqlitePool` inside `app_data_dir`:
 
 ```sql
 CREATE TABLE IF NOT EXISTS photos (
@@ -70,24 +72,34 @@ Stored under `BaseDirectory.AppData`:
 
 [`src-tauri/src/lib.rs`](../src-tauri/src/lib.rs) registers:
 
-- Plugins: `tauri_plugin_sql` (SQLite), `tauri_plugin_fs`, and (debug builds only) `tauri_plugin_log`.
-- Commands invoked by `createTauriSecretStore()`:
+- Plugins: `tauri_plugin_fs`, and (debug builds only) `tauri_plugin_log`.
+- Database commands invoked by `createTauriStorageAdapter()` (with strict ID and source validation):
+  - `db_list_photos() -> Result<Vec<PhotoRow>, String>`
+  - `db_save_photo(photo: PhotoRow) -> Result<(), String>`
+  - `db_update_photo_edit_state(id, edit_state_json, updated_at) -> Result<(), String>`
+  - `db_delete_photos(ids: Vec<String>) -> Result<(), String>` (transactional)
+  - `db_list_presets() -> Result<Vec<PresetRow>, String>`
+  - `db_save_preset(preset: PresetRow) -> Result<(), String>`
+  - `db_delete_preset(id: String) -> Result<(), String>`
+- Secret commands invoked by `createTauriSecretStore()`:
   - `secret_get(key: String) -> Result<String, String>`
   - `secret_set(key: String, value: String) -> Result<(), String>` (deletes entry if trimmed value is empty)
   - `secret_remove(key: String) -> Result<(), String>`
 
-Platform storage for secrets:
+Platform storage for secrets (restricted to the `ALLOWED_SECRET_KEYS` allowlist — currently `grainroom_gemini_api_key`):
 
 - **Non-Android (`cfg(not(target_os = "android"))`):** `keyring` crate v3 (`windows-native`, `apple-native`, `sync-secret-service`) under service `"com.grainroom.editor"`.
-- **Android (`cfg(target_os = "android")`):** Sanitizes `key` to `[a-zA-Z0-9_-]` and reads/writes `app_data_dir/secrets/<safe>.secret`.
+- **Android (`cfg(target_os = "android")`):** Native Android Keystore AES-256-GCM encryption via [`KeystoreHelper.kt`](../src-tauri/gen/android/app/src/main/java/com/grainroom/editor/KeystoreHelper.kt) called through JNI (`jni` + `ndk-context`), persisting ciphertext in `MODE_PRIVATE` `SharedPreferences` (`grainroom_secure_prefs`) with `android:allowBackup="false"`.
 
 ## Permissions & Capabilities
 
 [`src-tauri/capabilities/default.json`](../src-tauri/capabilities/default.json) grants local-only permissions to the `main` window:
 
 - `core:default`
-- `sql:default`, `sql:allow-load`, `sql:allow-execute`, `sql:allow-select`
-- `fs:default`, `fs:allow-appdata-read-recursive`, `fs:allow-appdata-write-recursive`
+- `fs:default`, `fs:allow-exists`, `fs:allow-mkdir`, `fs:allow-read-file`, `fs:allow-write-file`, `fs:allow-remove`
+- Scoped `fs:scope` allowing only `$APPDATA/media`, `$APPDATA/media/photos/*`, and `$APPDATA/media/thumbnails/*`, and explicitly denying `$APPDATA/secrets/**/*` and `$APPDATA/grainroom.db*`.
+
+[`src-tauri/tauri.conf.json`](../src-tauri/tauri.conf.json) also enforces a strict Content Security Policy restricting scripts to `'self'` and outbound connections to `'self'`, `https://generativelanguage.googleapis.com`, and Tauri IPC.
 
 App metadata in [`src-tauri/tauri.conf.json`](../src-tauri/tauri.conf.json):
 

@@ -163,12 +163,33 @@ describe('geminiProvider', () => {
     expect(capturedBody!.systemInstruction.parts[0].text).toContain('Analyze the attached photo');
   });
 
-  it('verifies API key cleanly without fetching a model list', async () => {
-    const fakeFetch: typeof fetch = vi.fn(
-      async () => new Response(JSON.stringify({ models: [] }), { status: 200 })
-    );
+  it('verifies API key cleanly using the x-goog-api-key header', async () => {
+    let capturedUrl = '';
+    let capturedHeaders: HeadersInit | undefined;
+    const fakeFetch: typeof fetch = vi.fn(async (url, init) => {
+      capturedUrl = String(url);
+      capturedHeaders = init?.headers;
+      return new Response(JSON.stringify({ models: [] }), { status: 200 });
+    });
     const result = await verifyGeminiApiKey('test-key', fakeFetch);
     expect(result.ok).toBe(true);
     expect(result.message).toContain('Key valid');
+    expect(capturedUrl).not.toContain('test-key');
+    expect(capturedUrl).not.toContain('?key=');
+    expect(capturedHeaders).toEqual({ 'x-goog-api-key': 'test-key' });
+  });
+
+  it('does not echo raw non-JSON error bodies', async () => {
+    const fakeFetch: typeof fetch = vi.fn(
+      async () =>
+        new Response('<html>internal secret trace</html>', {
+          status: 500,
+          statusText: 'Internal Server Error',
+        })
+    );
+    const provider = createByokGeminiProvider('test-key', fakeFetch);
+    await expect(provider.compilePrompt('moody rain')).rejects.toThrow(
+      'Gemini API error (500): Internal Server Error'
+    );
   });
 });

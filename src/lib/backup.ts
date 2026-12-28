@@ -19,7 +19,12 @@ export function exportPresetsToJson(presets: PresetV1[]): void {
   downloadBlob(blob, `grainroom-recipes-${new Date().toISOString().slice(0, 10)}.json`);
 }
 
+const MAX_BACKUP_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+
 export async function parsePresetsFromJsonFile(file: File): Promise<PresetV1[]> {
+  if (file.size > MAX_BACKUP_FILE_BYTES) {
+    throw new Error('Backup file is too large (max 5 MB).');
+  }
   const text = await file.text();
   const parsed = JSON.parse(text) as unknown;
 

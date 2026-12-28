@@ -3,7 +3,12 @@ import bundledRaw from './presets/bundled.json';
 import type { PresetV1 } from './types/preset';
 import type { CopiedEdits, EditState, StudioPhoto } from './types/studio';
 import { createStudioLibrary } from './lib/studioLibrary';
-import { GEMINI_API_KEY_NAME, createSecretStore } from './lib/secretStore';
+import {
+  GEMINI_API_KEY_NAME,
+  createSecretStore,
+  isTauriRuntime,
+  setBrowserSessionOnlyPref,
+} from './lib/secretStore';
 import { StudioView } from './components/StudioView';
 import { EditorView } from './components/EditorView';
 import { SettingsModal } from './components/SettingsModal';
@@ -105,8 +110,11 @@ export default function App() {
     setStoredPresets(refreshed);
   };
 
-  const handleSaveApiKey = (key: string) => {
+  const handleSaveApiKey = (key: string, sessionOnly?: boolean) => {
     const trimmed = key.trim();
+    if (!isTauriRuntime() && typeof sessionOnly === 'boolean') {
+      setBrowserSessionOnlyPref(sessionOnly);
+    }
     setGeminiApiKey(trimmed);
     void secretStore.set(GEMINI_API_KEY_NAME, trimmed);
   };

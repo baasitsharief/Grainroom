@@ -48,7 +48,7 @@ npm run preview
 npm test
 ```
 
-Runs the Vitest unit test suite (9 test files, 36 tests covering preset schemas, edit math, session/history coalescing, geometry/crop math, preset resolution, Gemini provider, secret store, and studio library).
+Runs the Vitest unit test suite (9 test files, 40 tests covering preset schemas, edit math, session/history coalescing, geometry/crop math, preset resolution, Gemini provider, secret store, and studio library).
 
 ### Regenerate Built-in LUTs
 
@@ -74,7 +74,7 @@ npx tauri android dev
 | [Rendering Pipeline](docs/rendering-pipeline.md) | WebGL2 renderer, GLSL shader stages, Hald CLUT LUTs, and export pipeline |
 | [Edit Model & Presets](docs/edit-model-and-presets.md) | Two-layer edit state, schemas, history/session management, and full preset/effect catalogs |
 | [AI Colorist](docs/ai-colorist.md) | 3-tier prompt resolution, BYOK Gemini provider, schema constraints, and model fallback |
-| [Storage & Native Layer](docs/storage-and-native.md) | `IndexedDB` vs Tauri SQLite + AppData, Rust keyring commands, capabilities, and privacy |
+| [Storage & Native Layer](docs/storage-and-native.md) | `IndexedDB` vs scoped Rust `sqlx` + AppData, keyring / Android Keystore commands, CSP, capabilities, and privacy |
 | [Development Guide](docs/development.md) | Project layout, scripts, UI components, testing, and how to extend Grainroom |
 
 Historical design notes live in [`specs/first-build-spec/`](specs/first-build-spec/spec.md).
@@ -84,5 +84,5 @@ Historical design notes live in [`specs/first-build-spec/`](specs/first-build-sp
 - **UI:** React 19, TypeScript 5.8, Tailwind CSS v4, Lucide icons
 - **Build / PWA:** Vite 6, `vite-plugin-pwa` (Workbox offline caching)
 - **GPU Rendering:** WebGL2 (`GLSL ES 3.00`), 512×512 Hald CLUT PNG textures
-- **Native Shell:** Tauri v2 (`tauri-plugin-sql` with SQLite, `tauri-plugin-fs`, `tauri-plugin-log`, `keyring` on desktop)
+- **Native Shell:** Tauri v2 (scoped Rust `sqlx` SQLite commands, scoped `tauri-plugin-fs`, debug-only `tauri-plugin-log`, `keyring` on desktop, Android Keystore AES-256-GCM on Android)
 - **Testing:** Vitest 3

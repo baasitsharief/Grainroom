@@ -105,8 +105,14 @@ export function createStudioLibrary(
         try {
           const decoded = await media.decodeImage(file);
           const now = Date.now();
+          const rand =
+            typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+              ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+              : Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) =>
+                  b.toString(16).padStart(2, '0')
+                ).join('');
           const meta: StudioPhoto = {
-            id: `photo_${now}_${Math.random().toString(36).slice(2, 8)}`,
+            id: `photo_${now}_${rand}`,
             name: file.name,
             mimeType: file.type || 'image/jpeg',
             width: decoded.width,

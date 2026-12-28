@@ -129,9 +129,8 @@ function parseGeminiErrorMessage(status: number, errText: string, statusText: st
         return `Gemini API error (${status}): ${parsed.error.message}`;
       }
     } catch {
-      // Non-JSON error body; fall through
+      // Non-JSON error body; fall through without echoing raw upstream text
     }
-    return `Gemini API error (${status}): ${trimmed.slice(0, 200)}`;
   }
   return `Gemini API error (${status}): ${statusText || 'Request failed'}`;
 }
@@ -146,8 +145,11 @@ export async function verifyGeminiApiKey(
   }
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(trimmed)}`;
-    const res = await fetchImpl(url, { method: 'GET' });
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models';
+    const res = await fetchImpl(url, {
+      method: 'GET',
+      headers: { 'x-goog-api-key': trimmed },
+    });
     if (!res.ok) {
       const errText = await res.text().catch(() => '');
       return { ok: false, message: parseGeminiErrorMessage(res.status, errText, res.statusText) };
@@ -214,10 +216,13 @@ export function createByokGeminiProvider(
       let lastErrorMessage = 'Gemini API request failed.';
 
       for (const modelName of candidates) {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
         const res = await fetchImpl(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey.trim(),
+          },
           body: requestBody,
         });
 

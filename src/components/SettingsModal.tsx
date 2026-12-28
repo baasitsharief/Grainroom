@@ -1,18 +1,20 @@
 import { useState } from 'react';
 import { Loader2, X } from 'lucide-react';
 import { verifyGeminiApiKey } from '../lib/geminiProvider';
-import { isTauriRuntime } from '../lib/secretStore';
+import { getBrowserSessionOnlyPref, isTauriRuntime } from '../lib/secretStore';
 
 interface SettingsModalProps {
   initialApiKey: string;
-  onSaveApiKey: (key: string) => void;
+  onSaveApiKey: (key: string, sessionOnly?: boolean) => void;
   onClose: () => void;
 }
 
 export function SettingsModal({ initialApiKey, onSaveApiKey, onClose }: SettingsModalProps) {
   const [key, setKey] = useState(initialApiKey);
+  const [sessionOnly, setSessionOnly] = useState(() => getBrowserSessionOnlyPref());
   const [testing, setTesting] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
+  const native = isTauriRuntime();
 
   const handleTest = async () => {
     setTesting(true);
@@ -74,15 +76,30 @@ export function SettingsModal({ initialApiKey, onSaveApiKey, onClose }: Settings
               {status.message}
             </p>
           )}
+          {!native && (
+            <label className="flex cursor-pointer items-center gap-2 pt-1 text-[11px] text-neutral-300">
+              <input
+                type="checkbox"
+                checked={sessionOnly}
+                onChange={(e) => setSessionOnly(e.target.checked)}
+                className="h-3.5 w-3.5 rounded border-neutral-600 bg-black accent-neutral-200"
+              />
+              <span>Session only (clear when tab closes)</span>
+            </label>
+          )}
           <p className="text-[11px] leading-relaxed text-neutral-400">
-            {isTauriRuntime() ? (
+            {native ? (
               <>
-                Stored locally in your OS credential store (or app-private storage on Android).
+                Stored locally in your OS credential store (Android Keystore AES-256-GCM on
+                Android).
               </>
             ) : (
               <>
                 Stored locally in your browser&apos;s{' '}
-                <code className="text-neutral-300">localStorage</code> only.
+                <code className="text-neutral-300">
+                  {sessionOnly ? 'sessionStorage' : 'localStorage'}
+                </code>{' '}
+                only.
               </>
             )}{' '}
             Used exclusively when a prompt misses Tier 1 bundled presets and Tier 2 local cache. The
@@ -101,7 +118,7 @@ export function SettingsModal({ initialApiKey, onSaveApiKey, onClose }: Settings
           <button
             type="button"
             onClick={() => {
-              onSaveApiKey(key);
+              onSaveApiKey(key, sessionOnly);
               onClose();
             }}
             className="rounded-md bg-neutral-100 px-3 py-1.5 text-xs font-semibold text-black"

@@ -1,18 +1,32 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default local-only permissions for Grainroom (SQLite, AppData media files, native secret store)",
+  "description": "Default local-only permissions for Grainroom (scoped Rust SQLite & secret commands, scoped AppData media files)",
   "windows": [
     "main"
   ],
   "permissions": [
     "core:default",
-    "sql:default",
-    "sql:allow-load",
-    "sql:allow-execute",
-    "sql:allow-select",
     "fs:default",
-    "fs:allow-appdata-read-recursive",
-    "fs:allow-appdata-write-recursive"
+    "fs:allow-exists",
+    "fs:allow-mkdir",
+    "fs:allow-read-file",
+    "fs:allow-write-file",
+    "fs:allow-remove",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        "$APPDATA/media",
+        "$APPDATA/media/photos",
+        "$APPDATA/media/photos/*",
+        "$APPDATA/media/thumbnails",
+        "$APPDATA/media/thumbnails/*"
+      ],
+      "deny": [
+        "$APPDATA/secrets",
+        "$APPDATA/secrets/**/*",
+        "$APPDATA/grainroom.db*"
+      ]
+    }
   ]
 }

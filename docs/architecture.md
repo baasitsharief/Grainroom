@@ -18,8 +18,8 @@ flowchart TB
 
   IDB["Browser IndexedDB (db.ts)"]
   TauriFS["Tauri SQLite + AppData (tauriStorage.ts)"]
-  BrowserKey["localStorage"]
-  NativeKey["Rust keyring / app-private file"]
+  BrowserKey["localStorage / sessionStorage"]
+  NativeKey["Rust keyring / Android Keystore"]
 
   UI --> Session
   UI --> Library
@@ -44,9 +44,9 @@ The same React/Vite frontend runs in three environments without conditional UI f
 
 | Environment | Detection | Media & Metadata Storage | Secret Storage (`GEMINI_API_KEY_NAME`) |
 | --- | --- | --- | --- |
-| **Web / PWA** | `!isTauriRuntime()` | `IndexedDB` (`grainroom_photo_editor`) | `localStorage` |
-| **Tauri Desktop** | `'__TAURI_INTERNALS__' in window` | SQLite (`grainroom.db`) + AppData files | OS credential store via Rust `keyring` |
-| **Tauri Android** | `'__TAURI_INTERNALS__' in window` | SQLite (`grainroom.db`) + AppData files | App-private file under `app_data_dir/secrets` |
+| **Web / PWA** | `!isTauriRuntime()` | `IndexedDB` (`grainroom_photo_editor`) | `localStorage` (or optional `sessionStorage`) |
+| **Tauri Desktop** | `'__TAURI_INTERNALS__' in window` | SQLite (`grainroom.db` via Rust `sqlx`) + AppData files | OS credential store via Rust `keyring` |
+| **Tauri Android** | `'__TAURI_INTERNALS__' in window` | SQLite (`grainroom.db` via Rust `sqlx`) + AppData files | Android Keystore AES-256-GCM via JNI bridge |
 
 Detection lives in [`src/lib/secretStore.ts`](../src/lib/secretStore.ts) (`isTauriRuntime()`).
 
@@ -88,11 +88,11 @@ When a photo opens in `EditorView`:
 | `src/lib/imageUtils.ts` | EXIF-aware bitmap decode/downscale, 400px thumbnail creation, `canvasToBlob`, Web Share / download |
 | `src/lib/presetResolver.ts` | Prompt tokenization, overlap scoring, and 3-tier resolution |
 | `src/lib/geminiProvider.ts` | BYOK Gemini REST client, structured JSON schema, key verification, model persistence & 404 fallback |
-| `src/lib/backup.ts` | JSON backup envelope export/import for non-bundled presets |
+| `src/lib/backup.ts` | JSON backup envelope export/import (5 MB cap) for non-bundled presets |
 | `src/lib/studioLibrary.ts` | High-level library orchestrator over `StudioStorageAdapter` and `StudioMediaAdapter` |
 | `src/lib/db.ts` | `IndexedDB` implementation of `StudioStorageAdapter` |
-| `src/lib/tauriStorage.ts` | Tauri SQLite + AppData implementation of `StudioStorageAdapter` |
-| `src/lib/secretStore.ts` | Platform-abstracted secret storage (`localStorage` vs Tauri invoke commands) |
+| `src/lib/tauriStorage.ts` | Tauri scoped `sqlx` invoke commands + AppData implementation of `StudioStorageAdapter` |
+| `src/lib/secretStore.ts` | Platform-abstracted secret storage (`localStorage`/`sessionStorage` vs Tauri invoke commands) |
 | `src/presets/bundled.json` | 47 bundled v1 presets |
 | `src/presets/effects.ts` | 15 one-tap effect combo definitions (`EFFECT_PRESETS`) |
-| `src-tauri/src/lib.rs` | Tauri builder, plugin registration, and `secret_get` / `secret_set` / `secret_remove` commands |
+| `src-tauri/src/lib.rs` | Tauri builder, scoped `db_*` SQLite commands, `secret_*` commands (allowlisted), and Android JNI bridge |
