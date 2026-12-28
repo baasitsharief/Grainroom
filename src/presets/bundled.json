@@ -1,0 +1,4272 @@
+[
+  {
+    "version": 1,
+    "id": "portra_400",
+    "name": "P400",
+    "category": "film",
+    "tags": [
+      "portra",
+      "kodak",
+      "warm",
+      "skin",
+      "portrait",
+      "soft",
+      "film",
+      "analog"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.08,
+      "contrast": 0.05,
+      "highlights": -0.22,
+      "shadows": 0.18,
+      "temperature": 0.14,
+      "tint": 0.03,
+      "saturation": -0.06,
+      "vibrance": 0.06,
+      "sharpen": 0,
+      "clarity": 0,
+      "dehaze": 0,
+      "bloom": 0.06,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.08,
+      "grain": 0.16,
+      "grain_size": 0.38,
+      "vignette": 0.08,
+      "skin_tone": 0.06,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.04,
+      "split_tone_highlight_hue": 0.11,
+      "split_tone_highlight_sat": 0.07,
+      "hsl": {
+        "red": [
+          0,
+          -0.04,
+          0.02
+        ],
+        "orange": [
+          0.02,
+          0.04,
+          0.06
+        ],
+        "yellow": [
+          -0.04,
+          -0.08,
+          0.02
+        ],
+        "green": [
+          -0.08,
+          -0.18,
+          -0.04
+        ],
+        "aqua": [
+          0,
+          -0.06,
+          0
+        ],
+        "blue": [
+          -0.04,
+          -0.1,
+          0.04
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "portra_400_v2",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "classic_chrome",
+    "name": "C-Chrome",
+    "category": "film",
+    "tags": [
+      "classic chrome",
+      "fuji",
+      "documentary",
+      "street",
+      "muted",
+      "subdued",
+      "film",
+      "travel"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.04,
+      "contrast": 0.14,
+      "highlights": -0.24,
+      "shadows": 0.1,
+      "temperature": 0.04,
+      "tint": -0.02,
+      "saturation": -0.12,
+      "vibrance": 0.08,
+      "sharpen": 0.06,
+      "clarity": 0.08,
+      "dehaze": 0.08,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.06,
+      "grain": 0.16,
+      "grain_size": 0.36,
+      "vignette": 0.14,
+      "skin_tone": 0.02,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.11,
+      "split_tone_highlight_sat": 0.04,
+      "hsl": {
+        "red": [
+          0,
+          -0.06,
+          -0.02
+        ],
+        "orange": [
+          0,
+          0.02,
+          0.02
+        ],
+        "yellow": [
+          -0.04,
+          -0.14,
+          0
+        ],
+        "green": [
+          -0.04,
+          -0.22,
+          -0.06
+        ],
+        "aqua": [
+          0,
+          -0.08,
+          -0.02
+        ],
+        "blue": [
+          -0.06,
+          -0.14,
+          -0.04
+        ],
+        "purple": [
+          0,
+          -0.1,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.08,
+          0
+        ]
+      },
+      "lut_id": "classic_chrome",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "classic_neg",
+    "name": "C-Neg",
+    "category": "film",
+    "tags": [
+      "classic neg",
+      "classic negative",
+      "fuji",
+      "urban",
+      "punchy",
+      "green shadows",
+      "film",
+      "90s"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.02,
+      "contrast": 0.2,
+      "highlights": -0.22,
+      "shadows": 0.12,
+      "temperature": 0.1,
+      "tint": -0.04,
+      "saturation": 0,
+      "vibrance": 0.1,
+      "sharpen": 0.08,
+      "clarity": 0.1,
+      "dehaze": 0.06,
+      "bloom": 0.04,
+      "halation": 0.04,
+      "chromatic_aberration": 0,
+      "fade": 0.08,
+      "grain": 0.22,
+      "grain_size": 0.42,
+      "vignette": 0.16,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.44,
+      "split_tone_shadow_sat": 0.1,
+      "split_tone_highlight_hue": 0.09,
+      "split_tone_highlight_sat": 0.08,
+      "hsl": {
+        "red": [
+          0.02,
+          0.12,
+          0
+        ],
+        "orange": [
+          0,
+          0.08,
+          0.02
+        ],
+        "yellow": [
+          -0.06,
+          -0.06,
+          0
+        ],
+        "green": [
+          0.06,
+          -0.16,
+          -0.06
+        ],
+        "aqua": [
+          0,
+          -0.04,
+          0
+        ],
+        "blue": [
+          -0.06,
+          -0.12,
+          -0.04
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "classic_neg",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "fuji_superia",
+    "name": "F400",
+    "category": "film",
+    "tags": [
+      "fuji",
+      "superia",
+      "green",
+      "vibrant",
+      "crisp",
+      "daylight",
+      "film",
+      "street"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.05,
+      "contrast": 0.14,
+      "highlights": -0.14,
+      "shadows": 0.1,
+      "temperature": -0.06,
+      "tint": -0.08,
+      "saturation": 0.1,
+      "vibrance": 0.06,
+      "sharpen": 0.08,
+      "clarity": 0.06,
+      "dehaze": 0,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.04,
+      "grain": 0.2,
+      "grain_size": 0.4,
+      "vignette": 0.1,
+      "skin_tone": 0.04,
+      "split_tone_shadow_hue": 0.44,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.14,
+      "split_tone_highlight_sat": 0.04,
+      "hsl": {
+        "red": [
+          0,
+          0.06,
+          0
+        ],
+        "orange": [
+          0,
+          0.04,
+          0.02
+        ],
+        "yellow": [
+          0.02,
+          0.06,
+          0
+        ],
+        "green": [
+          0.06,
+          0.12,
+          -0.04
+        ],
+        "aqua": [
+          0,
+          0.08,
+          0
+        ],
+        "blue": [
+          0,
+          0.06,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0.06,
+          0
+        ]
+      },
+      "lut_id": "fuji_superia",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "fuji_pro_400h",
+    "name": "F400H",
+    "category": "film",
+    "tags": [
+      "fuji",
+      "airy",
+      "pastel",
+      "wedding",
+      "bright",
+      "soft",
+      "mint",
+      "film"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.24,
+      "contrast": -0.06,
+      "highlights": -0.26,
+      "shadows": 0.28,
+      "temperature": -0.04,
+      "tint": -0.05,
+      "saturation": -0.08,
+      "vibrance": 0.08,
+      "sharpen": 0,
+      "clarity": -0.05,
+      "dehaze": -0.04,
+      "bloom": 0.1,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.12,
+      "grain": 0.1,
+      "grain_size": 0.32,
+      "vignette": 0,
+      "skin_tone": 0.05,
+      "split_tone_shadow_hue": 0.48,
+      "split_tone_shadow_sat": 0.06,
+      "split_tone_highlight_hue": 0.14,
+      "split_tone_highlight_sat": 0.03,
+      "hsl": {
+        "red": [
+          0,
+          -0.08,
+          0.04
+        ],
+        "orange": [
+          0,
+          -0.02,
+          0.08
+        ],
+        "yellow": [
+          0.02,
+          -0.14,
+          0.06
+        ],
+        "green": [
+          0.08,
+          -0.12,
+          0.06
+        ],
+        "aqua": [
+          0,
+          0.06,
+          0.06
+        ],
+        "blue": [
+          -0.04,
+          -0.12,
+          0.08
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "fuji_superia",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "kodak_gold_200",
+    "name": "G200",
+    "category": "film",
+    "tags": [
+      "gold",
+      "kodak",
+      "golden",
+      "summer",
+      "warm",
+      "nostalgic",
+      "sunset",
+      "vintage"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.1,
+      "contrast": 0.1,
+      "highlights": -0.18,
+      "shadows": 0.14,
+      "temperature": 0.26,
+      "tint": 0.02,
+      "saturation": 0.12,
+      "vibrance": 0.06,
+      "sharpen": 0,
+      "clarity": 0,
+      "dehaze": 0,
+      "bloom": 0.06,
+      "halation": 0.04,
+      "chromatic_aberration": 0,
+      "fade": 0.06,
+      "grain": 0.18,
+      "grain_size": 0.42,
+      "vignette": 0.12,
+      "skin_tone": 0.02,
+      "split_tone_shadow_hue": 0.09,
+      "split_tone_shadow_sat": 0.06,
+      "split_tone_highlight_hue": 0.12,
+      "split_tone_highlight_sat": 0.1,
+      "hsl": {
+        "red": [
+          0.02,
+          0.08,
+          0
+        ],
+        "orange": [
+          0,
+          0.12,
+          0.04
+        ],
+        "yellow": [
+          -0.04,
+          0.1,
+          0.04
+        ],
+        "green": [
+          -0.08,
+          -0.12,
+          -0.02
+        ],
+        "aqua": [
+          0,
+          -0.08,
+          0
+        ],
+        "blue": [
+          -0.06,
+          -0.06,
+          0.02
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "kodak_gold",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "kodachrome_64",
+    "name": "K64",
+    "category": "film",
+    "tags": [
+      "kodachrome",
+      "slide",
+      "classic",
+      "rich",
+      "red",
+      "travel",
+      "film",
+      "analog"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.04,
+      "contrast": 0.22,
+      "highlights": -0.16,
+      "shadows": 0.04,
+      "temperature": 0.1,
+      "tint": 0.02,
+      "saturation": 0.04,
+      "vibrance": 0.12,
+      "sharpen": 0.1,
+      "clarity": 0.12,
+      "dehaze": 0.1,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.02,
+      "grain": 0.14,
+      "grain_size": 0.34,
+      "vignette": 0.16,
+      "skin_tone": 0.02,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.04,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0.06,
+      "hsl": {
+        "red": [
+          0,
+          0.18,
+          -0.04
+        ],
+        "orange": [
+          0,
+          0.08,
+          0
+        ],
+        "yellow": [
+          -0.04,
+          0.06,
+          0
+        ],
+        "green": [
+          -0.06,
+          -0.12,
+          -0.06
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          -0.04,
+          0.06,
+          -0.06
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "kodachrome",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "velvia_50",
+    "name": "V50",
+    "category": "film",
+    "tags": [
+      "velvia",
+      "slide",
+      "landscape",
+      "vivid",
+      "nature",
+      "rich",
+      "fuji",
+      "film"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0,
+      "contrast": 0.24,
+      "highlights": -0.18,
+      "shadows": 0.08,
+      "temperature": -0.02,
+      "tint": 0.04,
+      "saturation": 0.1,
+      "vibrance": 0.22,
+      "sharpen": 0.14,
+      "clarity": 0.12,
+      "dehaze": 0.14,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0,
+      "grain": 0.08,
+      "grain_size": 0.26,
+      "vignette": 0.14,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.62,
+      "split_tone_shadow_sat": 0.04,
+      "split_tone_highlight_hue": 0.12,
+      "split_tone_highlight_sat": 0.03,
+      "hsl": {
+        "red": [
+          0,
+          0.12,
+          0
+        ],
+        "orange": [
+          0,
+          0.06,
+          0
+        ],
+        "yellow": [
+          0,
+          0.08,
+          0
+        ],
+        "green": [
+          0.02,
+          0.16,
+          -0.04
+        ],
+        "aqua": [
+          0,
+          0.14,
+          0
+        ],
+        "blue": [
+          0,
+          0.18,
+          -0.06
+        ],
+        "purple": [
+          0,
+          0.1,
+          0
+        ],
+        "magenta": [
+          0,
+          0.1,
+          0
+        ]
+      },
+      "lut_id": "velvia",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "reala_ace",
+    "name": "Reala",
+    "category": "film",
+    "tags": [
+      "reala ace",
+      "fuji",
+      "true to life",
+      "natural",
+      "overcast",
+      "travel",
+      "film",
+      "clean"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.08,
+      "contrast": 0.12,
+      "highlights": -0.2,
+      "shadows": 0.16,
+      "temperature": 0.02,
+      "tint": 0,
+      "saturation": 0,
+      "vibrance": 0.14,
+      "sharpen": 0.1,
+      "clarity": 0.06,
+      "dehaze": 0.04,
+      "bloom": 0.02,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.04,
+      "grain": 0.1,
+      "grain_size": 0.3,
+      "vignette": 0.06,
+      "skin_tone": 0.04,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.02,
+      "split_tone_highlight_hue": 0.11,
+      "split_tone_highlight_sat": 0.03,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0.04,
+          0.02
+        ],
+        "yellow": [
+          0,
+          -0.06,
+          0
+        ],
+        "green": [
+          0.02,
+          -0.06,
+          0
+        ],
+        "aqua": [
+          0,
+          0.04,
+          0
+        ],
+        "blue": [
+          0,
+          0.02,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "classic_chrome",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "cinestill_800t",
+    "name": "C800T",
+    "category": "cinematic",
+    "tags": [
+      "cinestill",
+      "night",
+      "neon",
+      "tungsten",
+      "cyan",
+      "teal",
+      "cinema",
+      "cinematic",
+      "halation"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.05,
+      "contrast": 0.18,
+      "highlights": -0.2,
+      "shadows": 0.12,
+      "temperature": -0.22,
+      "tint": -0.04,
+      "saturation": 0.08,
+      "vibrance": 0.06,
+      "sharpen": 0.08,
+      "clarity": 0.1,
+      "dehaze": 0,
+      "bloom": 0.12,
+      "halation": 0.28,
+      "chromatic_aberration": 0.06,
+      "fade": 0.06,
+      "grain": 0.28,
+      "grain_size": 0.46,
+      "vignette": 0.24,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.52,
+      "split_tone_shadow_sat": 0.14,
+      "split_tone_highlight_hue": 0.07,
+      "split_tone_highlight_sat": 0.12,
+      "hsl": {
+        "red": [
+          0.02,
+          0.12,
+          0
+        ],
+        "orange": [
+          0,
+          0.08,
+          0.02
+        ],
+        "yellow": [
+          0,
+          -0.05,
+          0
+        ],
+        "green": [
+          0.08,
+          -0.2,
+          -0.06
+        ],
+        "aqua": [
+          0.04,
+          0.14,
+          0.04
+        ],
+        "blue": [
+          -0.04,
+          0.1,
+          -0.04
+        ],
+        "purple": [
+          0,
+          0.05,
+          0
+        ],
+        "magenta": [
+          0,
+          0.08,
+          0
+        ]
+      },
+      "lut_id": "cinestill_800t",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "tokyo_rain",
+    "name": "Neon Rain",
+    "category": "cinematic",
+    "tags": [
+      "tokyo",
+      "rain",
+      "street",
+      "night",
+      "cyberpunk",
+      "blue",
+      "teal",
+      "moody",
+      "halation"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.22,
+      "contrast": 0.24,
+      "highlights": -0.35,
+      "shadows": 0.16,
+      "temperature": -0.28,
+      "tint": 0.06,
+      "saturation": 0.12,
+      "vibrance": 0.1,
+      "sharpen": 0.12,
+      "clarity": 0.16,
+      "dehaze": 0.08,
+      "bloom": 0.2,
+      "halation": 0.22,
+      "chromatic_aberration": 0.12,
+      "fade": 0.04,
+      "grain": 0.22,
+      "grain_size": 0.35,
+      "vignette": 0.3,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.55,
+      "split_tone_shadow_sat": 0.18,
+      "split_tone_highlight_hue": 0.9,
+      "split_tone_highlight_sat": 0.1,
+      "hsl": {
+        "red": [
+          0,
+          0.18,
+          0
+        ],
+        "orange": [
+          0,
+          0.05,
+          0
+        ],
+        "yellow": [
+          0,
+          -0.15,
+          0
+        ],
+        "green": [
+          0.1,
+          -0.3,
+          -0.1
+        ],
+        "aqua": [
+          0,
+          0.22,
+          0.05
+        ],
+        "blue": [
+          0,
+          0.16,
+          -0.05
+        ],
+        "purple": [
+          0,
+          0.15,
+          0
+        ],
+        "magenta": [
+          0,
+          0.2,
+          0
+        ]
+      },
+      "lut_id": "cinestill_800t",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "teal_orange",
+    "name": "Cinema",
+    "category": "cinematic",
+    "tags": [
+      "teal",
+      "orange",
+      "cinema",
+      "blockbuster",
+      "movie",
+      "dramatic",
+      "film"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.04,
+      "contrast": 0.24,
+      "highlights": -0.24,
+      "shadows": 0.16,
+      "temperature": 0.04,
+      "tint": -0.04,
+      "saturation": 0.06,
+      "vibrance": 0.1,
+      "sharpen": 0.1,
+      "clarity": 0.14,
+      "dehaze": 0.08,
+      "bloom": 0.08,
+      "halation": 0.08,
+      "chromatic_aberration": 0,
+      "fade": 0.08,
+      "grain": 0.16,
+      "grain_size": 0.36,
+      "vignette": 0.22,
+      "skin_tone": 0.02,
+      "split_tone_shadow_hue": 0.52,
+      "split_tone_shadow_sat": 0.2,
+      "split_tone_highlight_hue": 0.08,
+      "split_tone_highlight_sat": 0.18,
+      "hsl": {
+        "red": [
+          0.02,
+          0.08,
+          0
+        ],
+        "orange": [
+          0,
+          0.16,
+          0.04
+        ],
+        "yellow": [
+          -0.08,
+          -0.12,
+          0
+        ],
+        "green": [
+          0.12,
+          -0.22,
+          -0.06
+        ],
+        "aqua": [
+          0,
+          0.18,
+          0
+        ],
+        "blue": [
+          -0.06,
+          0.1,
+          -0.06
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "cinestill_800t",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "eterna_cinema",
+    "name": "Eterna",
+    "category": "cinematic",
+    "tags": [
+      "eterna",
+      "fuji",
+      "cinema",
+      "soft",
+      "muted",
+      "pastel",
+      "film",
+      "flat"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.06,
+      "contrast": -0.08,
+      "highlights": -0.28,
+      "shadows": 0.26,
+      "temperature": -0.04,
+      "tint": -0.02,
+      "saturation": -0.16,
+      "vibrance": 0.04,
+      "sharpen": 0,
+      "clarity": -0.04,
+      "dehaze": -0.06,
+      "bloom": 0.14,
+      "halation": 0.06,
+      "chromatic_aberration": 0,
+      "fade": 0.16,
+      "grain": 0.14,
+      "grain_size": 0.36,
+      "vignette": 0.08,
+      "skin_tone": 0.03,
+      "split_tone_shadow_hue": 0.54,
+      "split_tone_shadow_sat": 0.06,
+      "split_tone_highlight_hue": 0.11,
+      "split_tone_highlight_sat": 0.04,
+      "hsl": {
+        "red": [
+          0,
+          -0.08,
+          0
+        ],
+        "orange": [
+          0,
+          -0.02,
+          0.04
+        ],
+        "yellow": [
+          0,
+          -0.14,
+          0
+        ],
+        "green": [
+          0.04,
+          -0.18,
+          0
+        ],
+        "aqua": [
+          0,
+          0.02,
+          0
+        ],
+        "blue": [
+          -0.02,
+          -0.1,
+          0.02
+        ],
+        "purple": [
+          0,
+          -0.08,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.08,
+          0
+        ]
+      },
+      "lut_id": "eterna",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "bleach_bypass",
+    "name": "Bleach",
+    "category": "cinematic",
+    "tags": [
+      "bleach bypass",
+      "gritty",
+      "metallic",
+      "brutalist",
+      "industrial",
+      "contrast",
+      "cinema",
+      "dark"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.1,
+      "contrast": 0.32,
+      "highlights": -0.16,
+      "shadows": -0.1,
+      "temperature": -0.06,
+      "tint": -0.02,
+      "saturation": -0.28,
+      "vibrance": 0,
+      "sharpen": 0.16,
+      "clarity": 0.24,
+      "dehaze": 0.16,
+      "bloom": 0,
+      "halation": 0.04,
+      "chromatic_aberration": 0,
+      "fade": 0.04,
+      "grain": 0.26,
+      "grain_size": 0.44,
+      "vignette": 0.26,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.12,
+      "split_tone_highlight_sat": 0.02,
+      "hsl": {
+        "red": [
+          0,
+          -0.12,
+          0
+        ],
+        "orange": [
+          0,
+          -0.16,
+          0
+        ],
+        "yellow": [
+          0,
+          -0.24,
+          0
+        ],
+        "green": [
+          0,
+          -0.24,
+          -0.08
+        ],
+        "aqua": [
+          0,
+          -0.14,
+          0
+        ],
+        "blue": [
+          0,
+          -0.18,
+          -0.06
+        ],
+        "purple": [
+          0,
+          -0.16,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.16,
+          0
+        ]
+      },
+      "lut_id": "bleach_bypass",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "emerald_night",
+    "name": "Emerald",
+    "category": "cinematic",
+    "tags": [
+      "emerald",
+      "green",
+      "night",
+      "neon",
+      "street",
+      "cinema",
+      "matrix",
+      "dark"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.14,
+      "contrast": 0.22,
+      "highlights": -0.28,
+      "shadows": 0.12,
+      "temperature": -0.14,
+      "tint": -0.18,
+      "saturation": -0.04,
+      "vibrance": 0.12,
+      "sharpen": 0.1,
+      "clarity": 0.16,
+      "dehaze": 0.1,
+      "bloom": 0.18,
+      "halation": 0.12,
+      "chromatic_aberration": 0.08,
+      "fade": 0.08,
+      "grain": 0.24,
+      "grain_size": 0.4,
+      "vignette": 0.28,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.44,
+      "split_tone_shadow_sat": 0.18,
+      "split_tone_highlight_hue": 0.14,
+      "split_tone_highlight_sat": 0.08,
+      "hsl": {
+        "red": [
+          0,
+          0.06,
+          0
+        ],
+        "orange": [
+          0,
+          0.04,
+          0
+        ],
+        "yellow": [
+          0.06,
+          -0.08,
+          0
+        ],
+        "green": [
+          0.04,
+          0.18,
+          -0.04
+        ],
+        "aqua": [
+          -0.04,
+          0.16,
+          0.02
+        ],
+        "blue": [
+          -0.08,
+          0.04,
+          -0.06
+        ],
+        "purple": [
+          0,
+          -0.1,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.1,
+          0
+        ]
+      },
+      "lut_id": "cinestill_800t",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "moody_portra",
+    "name": "P400 Moody",
+    "category": "moody",
+    "tags": [
+      "moody",
+      "portra",
+      "warm",
+      "faded",
+      "dark",
+      "editorial",
+      "film"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.18,
+      "contrast": 0.14,
+      "highlights": -0.32,
+      "shadows": 0.2,
+      "temperature": 0.18,
+      "tint": 0.04,
+      "saturation": -0.14,
+      "vibrance": 0.04,
+      "sharpen": 0,
+      "clarity": 0.08,
+      "dehaze": 0,
+      "bloom": 0.08,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.15,
+      "grain": 0.24,
+      "grain_size": 0.44,
+      "vignette": 0.22,
+      "skin_tone": 0.04,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0.06,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0.09,
+      "hsl": {
+        "red": [
+          0,
+          -0.06,
+          -0.02
+        ],
+        "orange": [
+          0,
+          0.02,
+          0.02
+        ],
+        "yellow": [
+          -0.06,
+          -0.16,
+          -0.04
+        ],
+        "green": [
+          -0.1,
+          -0.26,
+          -0.1
+        ],
+        "aqua": [
+          0,
+          -0.08,
+          0
+        ],
+        "blue": [
+          -0.03,
+          -0.14,
+          -0.04
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "portra_400_v2",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "forest_moody",
+    "name": "Forest",
+    "category": "moody",
+    "tags": [
+      "forest",
+      "nature",
+      "moody",
+      "dark",
+      "green",
+      "woods",
+      "pacific northwest",
+      "pnw"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.16,
+      "contrast": 0.2,
+      "highlights": -0.34,
+      "shadows": 0.14,
+      "temperature": 0.04,
+      "tint": -0.06,
+      "saturation": -0.18,
+      "vibrance": 0.06,
+      "sharpen": 0.08,
+      "clarity": 0.18,
+      "dehaze": 0.08,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.12,
+      "grain": 0.2,
+      "grain_size": 0.42,
+      "vignette": 0.28,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.42,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0.06,
+      "hsl": {
+        "red": [
+          0,
+          -0.08,
+          -0.04
+        ],
+        "orange": [
+          -0.02,
+          -0.04,
+          -0.02
+        ],
+        "yellow": [
+          -0.08,
+          -0.24,
+          -0.08
+        ],
+        "green": [
+          -0.06,
+          -0.2,
+          -0.14
+        ],
+        "aqua": [
+          0,
+          -0.12,
+          -0.04
+        ],
+        "blue": [
+          0,
+          -0.18,
+          -0.06
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "fuji_superia",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "matte_fade",
+    "name": "M5",
+    "category": "moody",
+    "tags": [
+      "matte",
+      "faded",
+      "muted",
+      "minimal",
+      "editorial",
+      "soft",
+      "brown"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.02,
+      "contrast": -0.1,
+      "highlights": -0.28,
+      "shadows": 0.24,
+      "temperature": 0.08,
+      "tint": 0.02,
+      "saturation": -0.26,
+      "vibrance": 0,
+      "sharpen": 0,
+      "clarity": 0,
+      "dehaze": -0.08,
+      "bloom": 0.08,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.28,
+      "grain": 0.18,
+      "grain_size": 0.42,
+      "vignette": 0.1,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0.05,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0.04,
+      "hsl": {
+        "red": [
+          0,
+          -0.1,
+          0
+        ],
+        "orange": [
+          0,
+          -0.06,
+          0.02
+        ],
+        "yellow": [
+          -0.04,
+          -0.18,
+          0
+        ],
+        "green": [
+          -0.06,
+          -0.32,
+          -0.06
+        ],
+        "aqua": [
+          0,
+          -0.16,
+          0
+        ],
+        "blue": [
+          0,
+          -0.2,
+          0
+        ],
+        "purple": [
+          0,
+          -0.1,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.1,
+          0
+        ]
+      },
+      "lut_id": "matte_fade",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "slate_overcast",
+    "name": "Slate",
+    "category": "moody",
+    "tags": [
+      "slate",
+      "moody",
+      "overcast",
+      "rain",
+      "grey",
+      "steel",
+      "urban",
+      "architecture"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.12,
+      "contrast": 0.18,
+      "highlights": -0.26,
+      "shadows": 0.1,
+      "temperature": -0.18,
+      "tint": 0.02,
+      "saturation": -0.32,
+      "vibrance": 0.04,
+      "sharpen": 0.12,
+      "clarity": 0.2,
+      "dehaze": 0.14,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.1,
+      "grain": 0.16,
+      "grain_size": 0.36,
+      "vignette": 0.24,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.59,
+      "split_tone_shadow_sat": 0.12,
+      "split_tone_highlight_hue": 0.54,
+      "split_tone_highlight_sat": 0.04,
+      "hsl": {
+        "red": [
+          0,
+          -0.2,
+          0
+        ],
+        "orange": [
+          0,
+          -0.18,
+          0
+        ],
+        "yellow": [
+          0,
+          -0.3,
+          0
+        ],
+        "green": [
+          0,
+          -0.32,
+          -0.08
+        ],
+        "aqua": [
+          0,
+          -0.12,
+          0
+        ],
+        "blue": [
+          0,
+          -0.1,
+          -0.06
+        ],
+        "purple": [
+          0,
+          -0.2,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.2,
+          0
+        ]
+      },
+      "lut_id": "classic_chrome",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "dusk_haze",
+    "name": "Dusk",
+    "category": "moody",
+    "tags": [
+      "dusk",
+      "twilight",
+      "blue hour",
+      "purple",
+      "dreamy",
+      "haze",
+      "soft",
+      "moody"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.14,
+      "contrast": 0.04,
+      "highlights": -0.26,
+      "shadows": 0.2,
+      "temperature": -0.18,
+      "tint": 0.14,
+      "saturation": -0.12,
+      "vibrance": 0.14,
+      "sharpen": 0,
+      "clarity": -0.06,
+      "dehaze": -0.18,
+      "bloom": 0.22,
+      "halation": 0.12,
+      "chromatic_aberration": 0,
+      "fade": 0.14,
+      "grain": 0.2,
+      "grain_size": 0.4,
+      "vignette": 0.22,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.66,
+      "split_tone_shadow_sat": 0.14,
+      "split_tone_highlight_hue": 0.9,
+      "split_tone_highlight_sat": 0.1,
+      "hsl": {
+        "red": [
+          0,
+          0.02,
+          0
+        ],
+        "orange": [
+          0,
+          -0.04,
+          0
+        ],
+        "yellow": [
+          0,
+          -0.18,
+          0
+        ],
+        "green": [
+          0,
+          -0.28,
+          -0.06
+        ],
+        "aqua": [
+          0,
+          0.04,
+          0
+        ],
+        "blue": [
+          0,
+          0.08,
+          -0.04
+        ],
+        "purple": [
+          0,
+          0.14,
+          0.02
+        ],
+        "magenta": [
+          0,
+          0.12,
+          0.02
+        ]
+      },
+      "lut_id": "eterna",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "golden_hour",
+    "name": "Amber",
+    "category": "warm",
+    "tags": [
+      "golden hour",
+      "sunset",
+      "amber",
+      "honey",
+      "warm",
+      "glow",
+      "beach"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.12,
+      "contrast": 0.08,
+      "highlights": -0.28,
+      "shadows": 0.24,
+      "temperature": 0.38,
+      "tint": 0.06,
+      "saturation": 0.08,
+      "vibrance": 0.12,
+      "sharpen": 0,
+      "clarity": -0.08,
+      "dehaze": -0.08,
+      "bloom": 0.22,
+      "halation": 0.14,
+      "chromatic_aberration": 0,
+      "fade": 0.1,
+      "grain": 0.14,
+      "grain_size": 0.38,
+      "vignette": 0.16,
+      "skin_tone": 0.04,
+      "split_tone_shadow_hue": 0.08,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.11,
+      "split_tone_highlight_sat": 0.14,
+      "hsl": {
+        "red": [
+          0,
+          0.06,
+          0.02
+        ],
+        "orange": [
+          0,
+          0.16,
+          0.06
+        ],
+        "yellow": [
+          -0.08,
+          0.08,
+          0.04
+        ],
+        "green": [
+          -0.14,
+          -0.22,
+          -0.04
+        ],
+        "aqua": [
+          0,
+          -0.12,
+          0
+        ],
+        "blue": [
+          -0.08,
+          -0.18,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "kodak_gold",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "desert_sun",
+    "name": "Desert",
+    "category": "warm",
+    "tags": [
+      "desert",
+      "sand",
+      "beige",
+      "warm",
+      "summer",
+      "travel",
+      "boho",
+      "cream"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.16,
+      "contrast": 0.04,
+      "highlights": -0.26,
+      "shadows": 0.22,
+      "temperature": 0.28,
+      "tint": 0.04,
+      "saturation": -0.12,
+      "vibrance": 0.08,
+      "sharpen": 0.06,
+      "clarity": 0.04,
+      "dehaze": -0.04,
+      "bloom": 0.1,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.12,
+      "grain": 0.14,
+      "grain_size": 0.36,
+      "vignette": 0.1,
+      "skin_tone": 0.04,
+      "split_tone_shadow_hue": 0.08,
+      "split_tone_shadow_sat": 0.06,
+      "split_tone_highlight_hue": 0.12,
+      "split_tone_highlight_sat": 0.1,
+      "hsl": {
+        "red": [
+          0,
+          -0.04,
+          0.02
+        ],
+        "orange": [
+          0,
+          0.08,
+          0.06
+        ],
+        "yellow": [
+          -0.06,
+          -0.06,
+          0.06
+        ],
+        "green": [
+          -0.1,
+          -0.34,
+          0
+        ],
+        "aqua": [
+          -0.04,
+          -0.18,
+          0.04
+        ],
+        "blue": [
+          -0.08,
+          -0.22,
+          0.06
+        ],
+        "purple": [
+          0,
+          -0.12,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.12,
+          0
+        ]
+      },
+      "lut_id": "kodak_gold",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "terracotta_warm",
+    "name": "Terracotta",
+    "category": "warm",
+    "tags": [
+      "terracotta",
+      "rust",
+      "autumn",
+      "fall",
+      "earthy",
+      "editorial",
+      "warm",
+      "brown"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.02,
+      "contrast": 0.16,
+      "highlights": -0.24,
+      "shadows": 0.14,
+      "temperature": 0.24,
+      "tint": 0.08,
+      "saturation": -0.1,
+      "vibrance": 0.08,
+      "sharpen": 0.06,
+      "clarity": 0.1,
+      "dehaze": 0.06,
+      "bloom": 0.06,
+      "halation": 0.06,
+      "chromatic_aberration": 0,
+      "fade": 0.1,
+      "grain": 0.18,
+      "grain_size": 0.4,
+      "vignette": 0.18,
+      "skin_tone": 0.02,
+      "split_tone_shadow_hue": 0.06,
+      "split_tone_shadow_sat": 0.1,
+      "split_tone_highlight_hue": 0.09,
+      "split_tone_highlight_sat": 0.1,
+      "hsl": {
+        "red": [
+          0.02,
+          0.1,
+          -0.04
+        ],
+        "orange": [
+          -0.04,
+          0.14,
+          -0.02
+        ],
+        "yellow": [
+          -0.1,
+          -0.12,
+          -0.04
+        ],
+        "green": [
+          -0.12,
+          -0.34,
+          -0.12
+        ],
+        "aqua": [
+          0,
+          -0.22,
+          0
+        ],
+        "blue": [
+          -0.06,
+          -0.26,
+          -0.06
+        ],
+        "purple": [
+          0,
+          -0.14,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.1,
+          0
+        ]
+      },
+      "lut_id": "classic_neg",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "a6_analog",
+    "name": "A6",
+    "category": "clean",
+    "tags": [
+      "a6",
+      "analog",
+      "clean",
+      "lifestyle",
+      "minimal",
+      "bright",
+      "everyday"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.16,
+      "contrast": 0.06,
+      "highlights": -0.2,
+      "shadows": 0.22,
+      "temperature": 0.04,
+      "tint": 0.02,
+      "saturation": -0.1,
+      "vibrance": 0.06,
+      "sharpen": 0.06,
+      "clarity": 0.04,
+      "dehaze": 0,
+      "bloom": 0.04,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.1,
+      "grain": 0.08,
+      "grain_size": 0.3,
+      "vignette": 0.04,
+      "skin_tone": 0.04,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.02,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0.03,
+      "hsl": {
+        "red": [
+          0,
+          -0.04,
+          0
+        ],
+        "orange": [
+          0,
+          0.02,
+          0.04
+        ],
+        "yellow": [
+          0,
+          -0.1,
+          0.02
+        ],
+        "green": [
+          -0.04,
+          -0.16,
+          0
+        ],
+        "aqua": [
+          0,
+          -0.04,
+          0
+        ],
+        "blue": [
+          0,
+          -0.08,
+          0.04
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "matte_fade",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "c1_chromatic",
+    "name": "C1",
+    "category": "clean",
+    "tags": [
+      "c1",
+      "vivid",
+      "vibrant",
+      "pop",
+      "summer",
+      "bright",
+      "travel",
+      "colorful"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.1,
+      "contrast": 0.2,
+      "highlights": -0.12,
+      "shadows": 0.14,
+      "temperature": 0.08,
+      "tint": -0.02,
+      "saturation": 0.16,
+      "vibrance": 0.22,
+      "sharpen": 0.1,
+      "clarity": 0.1,
+      "dehaze": 0.08,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0,
+      "grain": 0.06,
+      "grain_size": 0.28,
+      "vignette": 0.06,
+      "skin_tone": 0.02,
+      "split_tone_shadow_hue": 0.55,
+      "split_tone_shadow_sat": 0.04,
+      "split_tone_highlight_hue": 0.12,
+      "split_tone_highlight_sat": 0.05,
+      "hsl": {
+        "red": [
+          0,
+          0.1,
+          0
+        ],
+        "orange": [
+          0,
+          0.08,
+          0.02
+        ],
+        "yellow": [
+          0,
+          0.06,
+          0
+        ],
+        "green": [
+          0.02,
+          0.1,
+          0
+        ],
+        "aqua": [
+          0,
+          0.14,
+          0.02
+        ],
+        "blue": [
+          0,
+          0.14,
+          -0.04
+        ],
+        "purple": [
+          0,
+          0.06,
+          0
+        ],
+        "magenta": [
+          0,
+          0.06,
+          0
+        ]
+      },
+      "lut_id": "none",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "nordic_cool",
+    "name": "Nordic",
+    "category": "clean",
+    "tags": [
+      "cool",
+      "cold",
+      "winter",
+      "blue",
+      "minimal",
+      "scandinavian",
+      "clean",
+      "overcast"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.06,
+      "contrast": 0.08,
+      "highlights": -0.22,
+      "shadows": 0.18,
+      "temperature": -0.24,
+      "tint": -0.02,
+      "saturation": -0.24,
+      "vibrance": 0.04,
+      "sharpen": 0.06,
+      "clarity": 0.08,
+      "dehaze": 0.06,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.14,
+      "grain": 0.12,
+      "grain_size": 0.34,
+      "vignette": 0.1,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.6,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.56,
+      "split_tone_highlight_sat": 0.04,
+      "hsl": {
+        "red": [
+          0,
+          -0.14,
+          0
+        ],
+        "orange": [
+          0,
+          -0.12,
+          0.02
+        ],
+        "yellow": [
+          0,
+          -0.26,
+          0
+        ],
+        "green": [
+          0.04,
+          -0.28,
+          -0.06
+        ],
+        "aqua": [
+          0,
+          -0.06,
+          0.02
+        ],
+        "blue": [
+          -0.02,
+          -0.06,
+          0.04
+        ],
+        "purple": [
+          0,
+          -0.12,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.14,
+          0
+        ]
+      },
+      "lut_id": "matte_fade",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "crisp_editorial",
+    "name": "Crisp",
+    "category": "clean",
+    "tags": [
+      "clean",
+      "crisp",
+      "sharp",
+      "product",
+      "architecture",
+      "modern",
+      "neutral"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.06,
+      "contrast": 0.18,
+      "highlights": -0.22,
+      "shadows": 0.18,
+      "temperature": -0.02,
+      "tint": 0,
+      "saturation": -0.04,
+      "vibrance": 0.1,
+      "sharpen": 0.24,
+      "clarity": 0.22,
+      "dehaze": 0.12,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0,
+      "grain": 0,
+      "grain_size": 0.3,
+      "vignette": 0.04,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          -0.06,
+          0
+        ],
+        "green": [
+          0,
+          -0.06,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0.04,
+          -0.02
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "none",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "fresh_daylight",
+    "name": "Fresh",
+    "category": "clean",
+    "tags": [
+      "fresh",
+      "bright",
+      "white",
+      "airy",
+      "minimal",
+      "daylight",
+      "clean",
+      "portrait"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.2,
+      "contrast": 0.08,
+      "highlights": -0.18,
+      "shadows": 0.24,
+      "temperature": -0.08,
+      "tint": 0.02,
+      "saturation": -0.06,
+      "vibrance": 0.18,
+      "sharpen": 0.08,
+      "clarity": 0.04,
+      "dehaze": 0.04,
+      "bloom": 0.06,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.02,
+      "grain": 0,
+      "grain_size": 0.28,
+      "vignette": 0,
+      "skin_tone": 0.06,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.02,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0.02
+        ],
+        "orange": [
+          0,
+          0.02,
+          0.06
+        ],
+        "yellow": [
+          0,
+          -0.12,
+          0.04
+        ],
+        "green": [
+          0.02,
+          -0.08,
+          0.04
+        ],
+        "aqua": [
+          0,
+          0.06,
+          0.04
+        ],
+        "blue": [
+          0,
+          0.04,
+          0.04
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "none",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "soft_editorial",
+    "name": "Soft Edit",
+    "category": "clean",
+    "tags": [
+      "soft",
+      "editorial",
+      "fashion",
+      "skin",
+      "portrait",
+      "beauty",
+      "minimal",
+      "glow"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.12,
+      "contrast": -0.06,
+      "highlights": -0.24,
+      "shadows": 0.22,
+      "temperature": 0.06,
+      "tint": 0.04,
+      "saturation": -0.12,
+      "vibrance": 0.1,
+      "sharpen": 0,
+      "clarity": -0.12,
+      "dehaze": -0.06,
+      "bloom": 0.18,
+      "halation": 0.04,
+      "chromatic_aberration": 0,
+      "fade": 0.12,
+      "grain": 0.08,
+      "grain_size": 0.3,
+      "vignette": 0.04,
+      "skin_tone": 0.08,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.02,
+      "split_tone_highlight_hue": 0.09,
+      "split_tone_highlight_sat": 0.05,
+      "hsl": {
+        "red": [
+          0,
+          -0.04,
+          0.02
+        ],
+        "orange": [
+          0,
+          -0.02,
+          0.06
+        ],
+        "yellow": [
+          0,
+          -0.14,
+          0.04
+        ],
+        "green": [
+          0,
+          -0.2,
+          0
+        ],
+        "aqua": [
+          0,
+          -0.08,
+          0
+        ],
+        "blue": [
+          0,
+          -0.12,
+          0.04
+        ],
+        "purple": [
+          0,
+          -0.06,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.04,
+          0
+        ]
+      },
+      "lut_id": "matte_fade",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "disposable_90s",
+    "name": "90s Cam",
+    "category": "retro",
+    "tags": [
+      "90s",
+      "disposable",
+      "flash",
+      "retro",
+      "vintage",
+      "party",
+      "nostalgic",
+      "lo-fi"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.14,
+      "contrast": 0.22,
+      "highlights": -0.18,
+      "shadows": 0.08,
+      "temperature": 0.1,
+      "tint": -0.08,
+      "saturation": -0.06,
+      "vibrance": 0.04,
+      "sharpen": 0.04,
+      "clarity": 0.02,
+      "dehaze": 0,
+      "bloom": 0.08,
+      "halation": 0.1,
+      "chromatic_aberration": 0.22,
+      "fade": 0.22,
+      "grain": 0.38,
+      "grain_size": 0.62,
+      "vignette": 0.26,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.38,
+      "split_tone_shadow_sat": 0.09,
+      "split_tone_highlight_hue": 0.13,
+      "split_tone_highlight_sat": 0.07,
+      "hsl": {
+        "red": [
+          0.02,
+          0.04,
+          0
+        ],
+        "orange": [
+          0,
+          0.04,
+          0.04
+        ],
+        "yellow": [
+          0.04,
+          0.02,
+          0.02
+        ],
+        "green": [
+          0.06,
+          -0.04,
+          0
+        ],
+        "aqua": [
+          0,
+          -0.06,
+          0
+        ],
+        "blue": [
+          -0.04,
+          -0.1,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "fuji_superia",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "ccd_2004",
+    "name": "CCD 2004",
+    "category": "retro",
+    "tags": [
+      "ccd",
+      "digicam",
+      "y2k",
+      "2000s",
+      "flash",
+      "retro",
+      "party",
+      "compact",
+      "digital"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.12,
+      "contrast": 0.26,
+      "highlights": 0.08,
+      "shadows": 0.04,
+      "temperature": -0.06,
+      "tint": 0.04,
+      "saturation": 0.06,
+      "vibrance": 0.1,
+      "sharpen": 0.2,
+      "clarity": 0.1,
+      "dehaze": 0,
+      "bloom": 0.16,
+      "halation": 0.06,
+      "chromatic_aberration": 0.28,
+      "fade": 0.08,
+      "grain": 0.26,
+      "grain_size": 0.3,
+      "vignette": 0.22,
+      "skin_tone": -0.02,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.13,
+      "split_tone_highlight_sat": 0.06,
+      "hsl": {
+        "red": [
+          0,
+          0.12,
+          0
+        ],
+        "orange": [
+          0,
+          0.06,
+          0.04
+        ],
+        "yellow": [
+          0,
+          0.04,
+          0.04
+        ],
+        "green": [
+          0.04,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0.08,
+          0
+        ],
+        "blue": [
+          0,
+          0.1,
+          0
+        ],
+        "purple": [
+          0,
+          0.06,
+          0
+        ],
+        "magenta": [
+          0,
+          0.08,
+          0
+        ]
+      },
+      "lut_id": "classic_neg",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "cross_process",
+    "name": "X-Pro",
+    "category": "retro",
+    "tags": [
+      "cross process",
+      "xpro",
+      "experimental",
+      "vintage",
+      "retro",
+      "green",
+      "cyan",
+      "lomography"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.04,
+      "contrast": 0.2,
+      "highlights": -0.14,
+      "shadows": 0.08,
+      "temperature": 0.08,
+      "tint": -0.08,
+      "saturation": 0.1,
+      "vibrance": 0.12,
+      "sharpen": 0.04,
+      "clarity": 0.08,
+      "dehaze": 0,
+      "bloom": 0.1,
+      "halation": 0.08,
+      "chromatic_aberration": 0.2,
+      "fade": 0.1,
+      "grain": 0.28,
+      "grain_size": 0.48,
+      "vignette": 0.26,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.56,
+      "split_tone_shadow_sat": 0.12,
+      "split_tone_highlight_hue": 0.18,
+      "split_tone_highlight_sat": 0.1,
+      "hsl": {
+        "red": [
+          0.02,
+          0.1,
+          0
+        ],
+        "orange": [
+          0,
+          0.06,
+          0
+        ],
+        "yellow": [
+          0.04,
+          0.12,
+          0.02
+        ],
+        "green": [
+          0.06,
+          0.14,
+          0
+        ],
+        "aqua": [
+          0,
+          0.16,
+          0
+        ],
+        "blue": [
+          -0.04,
+          0.1,
+          -0.04
+        ],
+        "purple": [
+          0,
+          0.08,
+          0
+        ],
+        "magenta": [
+          0,
+          0.1,
+          0
+        ]
+      },
+      "lut_id": "cross_process",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "polaroid_sx70",
+    "name": "SX-70",
+    "category": "retro",
+    "tags": [
+      "polaroid",
+      "instant",
+      "faded",
+      "warm",
+      "nostalgic",
+      "retro",
+      "vintage",
+      "soft"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.14,
+      "contrast": -0.04,
+      "highlights": -0.24,
+      "shadows": 0.24,
+      "temperature": 0.2,
+      "tint": 0.04,
+      "saturation": -0.14,
+      "vibrance": 0.02,
+      "sharpen": 0,
+      "clarity": -0.1,
+      "dehaze": -0.1,
+      "bloom": 0.18,
+      "halation": 0.08,
+      "chromatic_aberration": 0.16,
+      "fade": 0.3,
+      "grain": 0.22,
+      "grain_size": 0.5,
+      "vignette": 0.24,
+      "skin_tone": 0.02,
+      "split_tone_shadow_hue": 0.46,
+      "split_tone_shadow_sat": 0.09,
+      "split_tone_highlight_hue": 0.12,
+      "split_tone_highlight_sat": 0.12,
+      "hsl": {
+        "red": [
+          0,
+          -0.06,
+          0.02
+        ],
+        "orange": [
+          0,
+          0.02,
+          0.04
+        ],
+        "yellow": [
+          -0.04,
+          -0.08,
+          0.04
+        ],
+        "green": [
+          0.02,
+          -0.2,
+          0
+        ],
+        "aqua": [
+          0,
+          -0.12,
+          0
+        ],
+        "blue": [
+          -0.04,
+          -0.18,
+          0.02
+        ],
+        "purple": [
+          0,
+          -0.1,
+          0
+        ],
+        "magenta": [
+          0,
+          -0.1,
+          0
+        ]
+      },
+      "lut_id": "matte_fade",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "sepia_archive",
+    "name": "Sepia",
+    "category": "retro",
+    "tags": [
+      "sepia",
+      "brown",
+      "antique",
+      "vintage",
+      "old",
+      "warm",
+      "archive"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.02,
+      "contrast": 0.12,
+      "highlights": -0.22,
+      "shadows": 0.16,
+      "temperature": 0.24,
+      "tint": 0.04,
+      "saturation": -0.82,
+      "vibrance": 0,
+      "sharpen": 0,
+      "clarity": 0.06,
+      "dehaze": 0,
+      "bloom": 0.06,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.18,
+      "grain": 0.3,
+      "grain_size": 0.5,
+      "vignette": 0.24,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.09,
+      "split_tone_shadow_sat": 0.14,
+      "split_tone_highlight_hue": 0.11,
+      "split_tone_highlight_sat": 0.16,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "hp5_bw",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "hp5_bw",
+    "name": "HP5",
+    "category": "bw",
+    "tags": [
+      "bw",
+      "black and white",
+      "monochrome",
+      "ilford",
+      "hp5",
+      "grain",
+      "classic",
+      "film"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0,
+      "contrast": 0.22,
+      "highlights": -0.18,
+      "shadows": 0.14,
+      "temperature": 0,
+      "tint": 0,
+      "saturation": -1,
+      "vibrance": 0,
+      "sharpen": 0.1,
+      "clarity": 0.14,
+      "dehaze": 0,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.08,
+      "grain": 0.32,
+      "grain_size": 0.48,
+      "vignette": 0.18,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0.02,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "hp5_bw",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "tri_x_400",
+    "name": "TX400",
+    "category": "bw",
+    "tags": [
+      "trix",
+      "bw",
+      "black and white",
+      "high contrast",
+      "street",
+      "gritty",
+      "noir",
+      "monochrome"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.06,
+      "contrast": 0.42,
+      "highlights": -0.12,
+      "shadows": -0.14,
+      "temperature": 0,
+      "tint": 0,
+      "saturation": -1,
+      "vibrance": 0,
+      "sharpen": 0.18,
+      "clarity": 0.28,
+      "dehaze": 0.12,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.03,
+      "grain": 0.4,
+      "grain_size": 0.55,
+      "vignette": 0.28,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "hp5_bw",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "silver_fade_bw",
+    "name": "B5 Fade",
+    "category": "bw",
+    "tags": [
+      "bw",
+      "black and white",
+      "faded",
+      "soft",
+      "matte",
+      "vintage",
+      "monochrome"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.08,
+      "contrast": -0.04,
+      "highlights": -0.25,
+      "shadows": 0.22,
+      "temperature": 0,
+      "tint": 0,
+      "saturation": -1,
+      "vibrance": 0,
+      "sharpen": 0,
+      "clarity": 0.04,
+      "dehaze": 0,
+      "bloom": 0.06,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.26,
+      "grain": 0.24,
+      "grain_size": 0.45,
+      "vignette": 0.12,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0.03,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0.03,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "hp5_bw",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "acros_bw",
+    "name": "Acros",
+    "category": "bw",
+    "tags": [
+      "acros",
+      "fuji",
+      "bw",
+      "black and white",
+      "fine grain",
+      "monochrome",
+      "smooth",
+      "classic"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.02,
+      "contrast": 0.24,
+      "highlights": -0.2,
+      "shadows": 0.08,
+      "temperature": 0,
+      "tint": 0,
+      "saturation": -1,
+      "vibrance": 0,
+      "sharpen": 0.12,
+      "clarity": 0.12,
+      "dehaze": 0.06,
+      "bloom": 0.04,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.02,
+      "grain": 0.18,
+      "grain_size": 0.3,
+      "vignette": 0.14,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "acros_bw",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "selenium_bw",
+    "name": "Selenium",
+    "category": "bw",
+    "tags": [
+      "selenium",
+      "cool",
+      "silver",
+      "darkroom",
+      "bw",
+      "black and white",
+      "monochrome",
+      "blue"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.02,
+      "contrast": 0.2,
+      "highlights": -0.18,
+      "shadows": 0.1,
+      "temperature": -0.04,
+      "tint": 0.02,
+      "saturation": -1,
+      "vibrance": 0,
+      "sharpen": 0.08,
+      "clarity": 0.1,
+      "dehaze": 0.04,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0.06,
+      "grain": 0.22,
+      "grain_size": 0.38,
+      "vignette": 0.18,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.62,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.56,
+      "split_tone_highlight_sat": 0.04,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "acros_bw",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "noir_bw",
+    "name": "Noir",
+    "category": "bw",
+    "tags": [
+      "noir",
+      "dramatic",
+      "dark",
+      "shadows",
+      "bw",
+      "black and white",
+      "monochrome",
+      "cinema"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.2,
+      "contrast": 0.48,
+      "highlights": -0.1,
+      "shadows": -0.24,
+      "temperature": 0,
+      "tint": 0,
+      "saturation": -1,
+      "vibrance": 0,
+      "sharpen": 0.14,
+      "clarity": 0.26,
+      "dehaze": 0.18,
+      "bloom": 0.08,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "fade": 0,
+      "grain": 0.34,
+      "grain_size": 0.48,
+      "vignette": 0.42,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "acros_bw",
+      "rgb_split": 0,
+      "scanlines": 0,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0
+    }
+  },
+  {
+    "version": 1,
+    "id": "vhs_94",
+    "name": "VHS 94",
+    "category": "glitch",
+    "tags": [
+      "vhs",
+      "tape",
+      "glitch",
+      "scanlines",
+      "rgb split",
+      "retro",
+      "90s",
+      "analog"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.04,
+      "contrast": 0.12,
+      "highlights": -0.18,
+      "shadows": 0.18,
+      "temperature": 0.12,
+      "tint": -0.06,
+      "saturation": -0.14,
+      "vibrance": 0,
+      "sharpen": 0,
+      "clarity": 0,
+      "dehaze": 0,
+      "bloom": 0.16,
+      "halation": 0.12,
+      "chromatic_aberration": 0,
+      "rgb_split": 0.32,
+      "scanlines": 0.48,
+      "glitch": 0.28,
+      "glitch_seed": 0.27,
+      "pixelate": 0,
+      "fade": 0.22,
+      "grain": 0.32,
+      "grain_size": 0.52,
+      "vignette": 0.26,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.52,
+      "split_tone_shadow_sat": 0.08,
+      "split_tone_highlight_hue": 0.12,
+      "split_tone_highlight_sat": 0.06,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "fuji_superia"
+    }
+  },
+  {
+    "version": 1,
+    "id": "crt_terminal",
+    "name": "CRT",
+    "category": "glitch",
+    "tags": [
+      "crt",
+      "monitor",
+      "scanlines",
+      "terminal",
+      "green",
+      "retro",
+      "glitch",
+      "cyber"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.06,
+      "contrast": 0.26,
+      "highlights": -0.1,
+      "shadows": 0.08,
+      "temperature": -0.18,
+      "tint": -0.22,
+      "saturation": -0.18,
+      "vibrance": 0.1,
+      "sharpen": 0.12,
+      "clarity": 0,
+      "dehaze": 0,
+      "bloom": 0.26,
+      "halation": 0,
+      "chromatic_aberration": 0.22,
+      "rgb_split": 0.18,
+      "scanlines": 0.72,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0,
+      "fade": 0,
+      "grain": 0.18,
+      "grain_size": 0.32,
+      "vignette": 0.38,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.44,
+      "split_tone_shadow_sat": 0.18,
+      "split_tone_highlight_hue": 0.42,
+      "split_tone_highlight_sat": 0.1,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "cinestill_800t"
+    }
+  },
+  {
+    "version": 1,
+    "id": "cyber_glitch",
+    "name": "Cyber",
+    "category": "glitch",
+    "tags": [
+      "cyber",
+      "cyberpunk",
+      "glitch",
+      "neon",
+      "rgb split",
+      "slice",
+      "night",
+      "futuristic"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": -0.1,
+      "contrast": 0.28,
+      "highlights": -0.22,
+      "shadows": 0.14,
+      "temperature": -0.22,
+      "tint": 0.12,
+      "saturation": 0.12,
+      "vibrance": 0.16,
+      "sharpen": 0,
+      "clarity": 0.14,
+      "dehaze": 0,
+      "bloom": 0.22,
+      "halation": 0.26,
+      "chromatic_aberration": 0,
+      "rgb_split": 0.55,
+      "scanlines": 0.32,
+      "glitch": 0.48,
+      "glitch_seed": 0.64,
+      "pixelate": 0,
+      "fade": 0,
+      "grain": 0.2,
+      "grain_size": 0.34,
+      "vignette": 0.28,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.54,
+      "split_tone_shadow_sat": 0.2,
+      "split_tone_highlight_hue": 0.88,
+      "split_tone_highlight_sat": 0.16,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "cinestill_800t"
+    }
+  },
+  {
+    "version": 1,
+    "id": "anaglyph_3d",
+    "name": "Anaglyph",
+    "category": "glitch",
+    "tags": [
+      "anaglyph",
+      "3d",
+      "rgb split",
+      "red cyan",
+      "glitch",
+      "stereo",
+      "experimental"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0,
+      "contrast": 0.2,
+      "highlights": -0.12,
+      "shadows": 0.08,
+      "temperature": 0,
+      "tint": 0,
+      "saturation": -0.68,
+      "vibrance": 0,
+      "sharpen": 0,
+      "clarity": 0.12,
+      "dehaze": 0,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "rgb_split": 0.78,
+      "scanlines": 0.12,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0,
+      "fade": 0,
+      "grain": 0.12,
+      "grain_size": 0.3,
+      "vignette": 0.14,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "none"
+    }
+  },
+  {
+    "version": 1,
+    "id": "arcade_8bit",
+    "name": "Arcade",
+    "category": "glitch",
+    "tags": [
+      "arcade",
+      "8bit",
+      "pixelate",
+      "mosaic",
+      "pixel",
+      "retro",
+      "game",
+      "glitch"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.04,
+      "contrast": 0.3,
+      "highlights": 0,
+      "shadows": 0,
+      "temperature": 0,
+      "tint": 0,
+      "saturation": 0.22,
+      "vibrance": 0.2,
+      "sharpen": 0,
+      "clarity": 0,
+      "dehaze": 0,
+      "bloom": 0.14,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "rgb_split": 0.16,
+      "scanlines": 0.44,
+      "glitch": 0,
+      "glitch_seed": 0.42,
+      "pixelate": 0.62,
+      "fade": 0,
+      "grain": 0,
+      "grain_size": 0.4,
+      "vignette": 0.24,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "none"
+    }
+  },
+  {
+    "version": 1,
+    "id": "datamosh",
+    "name": "Datamosh",
+    "category": "glitch",
+    "tags": [
+      "datamosh",
+      "glitch",
+      "slice",
+      "tear",
+      "corrupt",
+      "digital",
+      "experimental"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0,
+      "contrast": 0.34,
+      "highlights": -0.14,
+      "shadows": -0.06,
+      "temperature": 0,
+      "tint": 0,
+      "saturation": -0.1,
+      "vibrance": 0,
+      "sharpen": 0,
+      "clarity": 0.22,
+      "dehaze": 0,
+      "bloom": 0,
+      "halation": 0,
+      "chromatic_aberration": 0,
+      "rgb_split": 0.44,
+      "scanlines": 0.22,
+      "glitch": 0.76,
+      "glitch_seed": 0.19,
+      "pixelate": 0.28,
+      "fade": 0,
+      "grain": 0.24,
+      "grain_size": 0.4,
+      "vignette": 0.2,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "bleach_bypass"
+    }
+  },
+  {
+    "version": 1,
+    "id": "tape_drift",
+    "name": "Tape Drift",
+    "category": "glitch",
+    "tags": [
+      "tape",
+      "drift",
+      "vhs",
+      "subtle",
+      "analog",
+      "warm",
+      "glitch",
+      "lo-fi"
+    ],
+    "source": "bundled",
+    "params": {
+      "preset_strength": 1,
+      "exposure": 0.06,
+      "contrast": 0.04,
+      "highlights": -0.22,
+      "shadows": 0.24,
+      "temperature": 0.14,
+      "tint": 0,
+      "saturation": -0.16,
+      "vibrance": 0,
+      "sharpen": 0,
+      "clarity": 0,
+      "dehaze": 0,
+      "bloom": 0.18,
+      "halation": 0.08,
+      "chromatic_aberration": 0,
+      "rgb_split": 0.14,
+      "scanlines": 0.26,
+      "glitch": 0.16,
+      "glitch_seed": 0.83,
+      "pixelate": 0,
+      "fade": 0.24,
+      "grain": 0.26,
+      "grain_size": 0.46,
+      "vignette": 0.18,
+      "skin_tone": 0,
+      "split_tone_shadow_hue": 0.58,
+      "split_tone_shadow_sat": 0,
+      "split_tone_highlight_hue": 0.1,
+      "split_tone_highlight_sat": 0,
+      "hsl": {
+        "red": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "yellow": [
+          0,
+          0,
+          0
+        ],
+        "green": [
+          0,
+          0,
+          0
+        ],
+        "aqua": [
+          0,
+          0,
+          0
+        ],
+        "blue": [
+          0,
+          0,
+          0
+        ],
+        "purple": [
+          0,
+          0,
+          0
+        ],
+        "magenta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lut_id": "matte_fade"
+    }
+  }
+]
