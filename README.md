@@ -86,3 +86,7 @@ Historical design notes live in [`specs/first-build-spec/`](specs/first-build-sp
 - **GPU Rendering:** WebGL2 (`GLSL ES 3.00`), 512×512 Hald CLUT PNG textures
 - **Native Shell:** Tauri v2 (scoped Rust `sqlx` SQLite commands, scoped `tauri-plugin-fs`, debug-only `tauri-plugin-log`, `keyring` on desktop, Android Keystore AES-256-GCM on Android)
 - **Testing:** Vitest 3
+
+## AI Disclosure
+
+Used Google Antigravity to build the application. This was not built for production, but was mostly a hobby project to help my partner with  something she was looking for. Like any hobby project, the code will have issues and will not have the best readability, as that was not the point for me here. Do whatever you want with this; I don't really care. 
