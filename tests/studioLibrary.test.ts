@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   createStudioLibrary,
+  formatImportFailureMessage,
   hasPhotoEdits,
   type StudioMediaAdapter,
   type StudioStorageAdapter,
@@ -129,5 +130,91 @@ describe('studioLibrary', () => {
     await lib.deletePhotos([source.id]);
     const loaded = await lib.load();
     expect(loaded.photos.map((p) => p.id)).toEqual([target.id]);
+  });
+
+  it('reports failed and skipped imports while still saving valid photos', async () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const storage = createMemoryStorage();
+      const baseMedia = createFakeMedia();
+      const media: StudioMediaAdapter = {
+        ...baseMedia,
+        async decodeImage(file) {
+          if (file.name === 'bad.jpg') {
+            throw new DOMException('Could not decode', 'NotReadableError');
+          }
+          return baseMedia.decodeImage(file);
+        },
+      };
+      const lib = createStudioLibrary(storage, media);
+
+      const good = new File(['ok'], 'good.jpg', { type: 'image/jpeg' });
+      const bad = new File(['x'], 'bad.jpg', { type: 'image/jpeg' });
+      const text = new File(['hi'], 'notes.txt', { type: 'text/plain' });
+
+      const result = await lib.importFilesWithReport([bad, good, text]);
+      expect(result.added.map((p) => p.name)).toEqual(['good.jpg']);
+      expect(result.failed).toEqual([
+        { name: 'bad.jpg', reason: 'NotReadableError: Could not decode' },
+      ]);
+      expect(result.skipped).toBe(1);
+      expect(consoleSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      consoleSpy.mockRestore();
+    }
+  });
+
+  it('reports storage save errors and closes decoded bitmaps', async () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const close = vi.fn();
+      const storage = createMemoryStorage();
+      storage.savePhoto = async () => {
+        throw new Error('Disk full');
+      };
+      const media: StudioMediaAdapter = {
+        ...createFakeMedia(),
+        async decodeImage() {
+          return {
+            width: 800,
+            height: 600,
+            thumbnail: new Blob(['t'], { type: 'image/jpeg' }),
+            close,
+          };
+        },
+      };
+      const lib = createStudioLibrary(storage, media);
+
+      const result = await lib.importFilesWithReport([
+        new File(['img'], 'shot.jpg', { type: 'image/jpeg' }),
+      ]);
+      expect(result.added).toHaveLength(0);
+      expect(result.failed).toEqual([{ name: 'shot.jpg', reason: 'Error: Disk full' }]);
+      expect(close).toHaveBeenCalledTimes(1);
+    } finally {
+      consoleSpy.mockRestore();
+    }
+  });
+
+  it('formats import failure messages for single, multiple, and unsupported files', () => {
+    expect(formatImportFailureMessage([], 0)).toBe('');
+    expect(
+      formatImportFailureMessage([{ name: '36.jpg', reason: 'NotReadableError' }], 0)
+    ).toBe('Could not import 36.jpg (NotReadableError). Please try again.');
+    expect(
+      formatImportFailureMessage(
+        [
+          { name: 'a.jpg', reason: 'EncodingError' },
+          { name: 'b.jpg', reason: 'EncodingError' },
+        ],
+        0
+      )
+    ).toBe('Could not import 2 photos (EncodingError). Please try again.');
+    expect(formatImportFailureMessage([], 1)).toBe(
+      'Unsupported file format. Please choose a JPEG, PNG, or WebP photo.'
+    );
+    expect(formatImportFailureMessage([], 3)).toBe(
+      '3 unsupported files skipped. Please choose JPEG, PNG, or WebP photos.'
+    );
   });
 });

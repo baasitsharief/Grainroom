@@ -10,7 +10,10 @@ import {
   canvasToBlob,
   createInlineJpegPayload,
   decodeImageBitmap,
-  shareOrDownloadBlob,
+  exportImageBlob,
+  sanitizeExportFileName,
+  type ExportFormat,
+  type ExportOutcome,
 } from '../lib/imageUtils';
 import { WebGLRenderer, renderEffectThumbnails, renderExportBlob } from '../engine/WebGLRenderer';
 import { EFFECT_PRESETS } from '../presets/effects';
@@ -309,7 +312,11 @@ export function EditorView({
     }
   };
 
-  const handleExport = async (format: 'image/jpeg' | 'image/png', quality: number) => {
+  const handleExport = async (
+    format: ExportFormat,
+    quality: number,
+    fileName: string
+  ): Promise<ExportOutcome> => {
     const sourceBlob = await loadPhotoBlob(photo.id);
     if (!sourceBlob) throw new Error('Original photo not found in storage.');
 
@@ -324,9 +331,8 @@ export function EditorView({
       },
       (canvas) => canvasToBlob(canvas, format, quality)
     );
-    const ext = format === 'image/png' ? 'png' : 'jpg';
-    const baseName = photo.name.replace(/\.[^.]+$/, '') || 'grainroom-edit';
-    await shareOrDownloadBlob(blob, `${baseName}-edited.${ext}`);
+    const finalName = sanitizeExportFileName(fileName, format);
+    return exportImageBlob(blob, finalName, format);
   };
 
   const tabs: Array<{ id: EditorTab; label: string; icon: typeof Layers }> = [
@@ -479,23 +485,25 @@ export function EditorView({
           />
         )}
 
-        <nav className="safe-bottom flex h-14 items-center justify-around border-t border-neutral-900 bg-[#0a0a0a]">
-          {tabs.map(({ id, label, icon: Icon }) => {
-            const active = tab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setTab(id)}
-                className={`flex flex-1 flex-col items-center justify-center gap-1 py-1.5 ${
-                  active ? 'text-neutral-100' : 'text-neutral-500 active:text-neutral-300'
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                <span className="text-[10px] font-medium tracking-wide">{label}</span>
-              </button>
-            );
-          })}
+        <nav className="safe-bottom shrink-0 border-t border-neutral-900 bg-[#0a0a0a]">
+          <div className="flex h-14 items-center justify-around">
+            {tabs.map(({ id, label, icon: Icon }) => {
+              const active = tab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setTab(id)}
+                  className={`flex flex-1 flex-col items-center justify-center gap-1 py-1.5 ${
+                    active ? 'text-neutral-100' : 'text-neutral-500 active:text-neutral-300'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span className="text-[10px] font-medium tracking-wide">{label}</span>
+                </button>
+              );
+            })}
+          </div>
         </nav>
       </section>
 

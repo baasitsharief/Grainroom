@@ -51,35 +51,37 @@ export function AiPromptPanel({
           e.preventDefault();
           void run(prompt);
         }}
-        className="flex items-center gap-2"
+        className="flex flex-col gap-2 sm:flex-row sm:items-center"
       >
         <input
           type="text"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Describe a film vibe (e.g., moody warm café)…"
-          className="h-9 min-w-0 flex-1 rounded-md border border-neutral-800 bg-neutral-950 px-2.5 text-xs text-neutral-100 placeholder:text-neutral-500 focus:border-neutral-500 focus:outline-none"
+          className="h-9 w-full min-w-0 rounded-md border border-neutral-800 bg-neutral-950 px-2.5 text-xs text-neutral-100 placeholder:text-neutral-500 focus:border-neutral-500 focus:outline-none sm:flex-1"
         />
-        <select
-          aria-label="Gemini model"
-          value={selectedModel}
-          onChange={(e) => onModelChange(e.target.value)}
-          className="h-9 shrink-0 rounded-md border border-neutral-800 bg-neutral-950 px-2 text-[11px] text-neutral-200 focus:border-neutral-500 focus:outline-none"
-        >
-          {GEMINI_MODELS.map((modelId) => (
-            <option key={modelId} value={modelId}>
-              {GEMINI_MODEL_LABELS[modelId]}
-            </option>
-          ))}
-        </select>
-        <button
-          type="submit"
-          disabled={loading || !prompt.trim()}
-          className="flex h-9 shrink-0 items-center gap-1 rounded-md bg-neutral-100 px-3 text-xs font-semibold text-black disabled:opacity-40"
-        >
-          {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
-          <span>Apply</span>
-        </button>
+        <div className="flex items-center gap-2 sm:shrink-0">
+          <select
+            aria-label="Gemini model"
+            value={selectedModel}
+            onChange={(e) => onModelChange(e.target.value)}
+            className="h-9 min-w-0 flex-1 rounded-md border border-neutral-800 bg-neutral-950 px-2 text-[11px] text-neutral-200 focus:border-neutral-500 focus:outline-none sm:w-auto sm:flex-none"
+          >
+            {GEMINI_MODELS.map((modelId) => (
+              <option key={modelId} value={modelId}>
+                {GEMINI_MODEL_LABELS[modelId]}
+              </option>
+            ))}
+          </select>
+          <button
+            type="submit"
+            disabled={loading || !prompt.trim()}
+            className="flex h-9 shrink-0 items-center justify-center gap-1 rounded-md bg-neutral-100 px-3.5 text-xs font-semibold text-black disabled:opacity-40"
+          >
+            {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+            <span>Apply</span>
+          </button>
+        </div>
       </form>
 
       <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
@@ -137,11 +139,11 @@ export function AiPromptPanel({
           )}
         </div>
       ) : (
-        <div className="flex items-center justify-between gap-2 text-[11px] text-neutral-500">
-          <span className="truncate">
+        <div className="flex items-start justify-between gap-3 text-[11px] leading-snug text-neutral-500">
+          <span>
             {analyzePhoto
-              ? 'Sends a resized 512px JPEG with your prompt so AI tailors the look to this photo.'
-              : 'Text-only · checks bundled presets & local cache before calling AI.'}
+              ? 'Sends a 512px JPEG copy with your prompt for scene-aware grading.'
+              : 'Text-only · checks presets & local cache before calling AI.'}
           </span>
           {!hasApiKey && (
             <button

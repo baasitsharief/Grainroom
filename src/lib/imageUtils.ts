@@ -1,3 +1,5 @@
+import { isTauriRuntime } from './secretStore';
+
 export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export const PREVIEW_MAX_EDGE = 2048;
 export const EXPORT_MAX_EDGE = 4096;
@@ -36,7 +38,26 @@ export function isSupportedImageFile(file: File): boolean {
  * does not exceed maxEdge (keeping mobile VRAM/RAM low).
  */
 export async function decodeImageBitmap(blob: Blob, maxEdge?: number): Promise<ImageBitmap> {
-  const full = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+  let full: ImageBitmap;
+  try {
+    full = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+  } catch (err) {
+    // Android WebView can throw DOMException when decoding content://-backed File handles
+    // or with imageOrientation options; retry from an in-memory Blob snapshot.
+    const buffered =
+      typeof blob.arrayBuffer === 'function'
+        ? new Blob([await blob.arrayBuffer()], { type: blob.type || 'image/jpeg' })
+        : blob;
+    try {
+      full = await createImageBitmap(buffered, { imageOrientation: 'from-image' });
+    } catch {
+      try {
+        full = await createImageBitmap(buffered);
+      } catch {
+        throw err;
+      }
+    }
+  }
   if (!maxEdge || (full.width <= maxEdge && full.height <= maxEdge)) {
     return full;
   }
@@ -139,4 +160,65 @@ export async function shareOrDownloadBlob(
 
   downloadBlob(blob, filename);
   return 'downloaded';
+}
+
+export type ExportFormat = 'image/jpeg' | 'image/png';
+export type ExportOutcome = 'saved' | 'shared' | 'downloaded' | 'cancelled';
+
+/**
+ * Default editable filename stem for an exported photo (without extension).
+ */
+export function defaultExportBaseName(photoName: string): string {
+  const stem = photoName.replace(/\.[^.]+$/, '').trim();
+  return stem ? `${stem}-edited` : 'grainroom-edit';
+}
+
+/**
+ * Sanitizes a user-entered export name and ensures the canonical extension matches the chosen format.
+ */
+export function sanitizeExportFileName(
+  rawName: string,
+  format: ExportFormat,
+  fallback = 'grainroom-edit'
+): string {
+  const ext = format === 'image/png' ? 'png' : 'jpg';
+  const stripped = rawName
+    .trim()
+    .replace(/\.(jpe?g|png|webp)$/i, '')
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[. ]+$/, '')
+    .trim();
+  const base = stripped || fallback.replace(/\.(jpe?g|png|webp)$/i, '').trim() || 'grainroom-edit';
+  return `${base}.${ext}`;
+}
+
+/**
+ * Exports an image Blob using the native OS Save As picker in Tauri (Desktop & Android SAF)
+ * so the user can choose both folder and filename, falling back to Web Share / download on web.
+ */
+export async function exportImageBlob(
+  blob: Blob,
+  filename: string,
+  format: ExportFormat
+): Promise<ExportOutcome> {
+  if (isTauriRuntime()) {
+    const [{ save }, { writeFile }] = await Promise.all([
+      import('@tauri-apps/plugin-dialog'),
+      import('@tauri-apps/plugin-fs'),
+    ]);
+    const filterName = format === 'image/png' ? 'PNG Image' : 'JPEG Image';
+    const targetPath = await save({
+      defaultPath: filename,
+      filters: [{ name: filterName, extensions: format === 'image/png' ? ['png'] : ['jpg', 'jpeg'] }],
+    });
+    if (!targetPath) {
+      return 'cancelled';
+    }
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    await writeFile(targetPath, bytes);
+    return 'saved';
+  }
+
+  return shareOrDownloadBlob(blob, filename);
 }

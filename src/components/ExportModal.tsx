@@ -1,24 +1,37 @@
 import { useState } from 'react';
-import { Loader2, Share2, X } from 'lucide-react';
+import { FolderDown, Loader2, Share2, X } from 'lucide-react';
+import {
+  defaultExportBaseName,
+  sanitizeExportFileName,
+  type ExportFormat,
+  type ExportOutcome,
+} from '../lib/imageUtils';
+import { isTauriRuntime } from '../lib/secretStore';
 
 interface ExportModalProps {
   photoName: string;
-  onExport: (format: 'image/jpeg' | 'image/png', quality: number) => Promise<void>;
+  onExport: (format: ExportFormat, quality: number, fileName: string) => Promise<ExportOutcome>;
   onClose: () => void;
 }
 
 export function ExportModal({ photoName, onExport, onClose }: ExportModalProps) {
-  const [format, setFormat] = useState<'image/jpeg' | 'image/png'>('image/jpeg');
+  const [format, setFormat] = useState<ExportFormat>('image/jpeg');
   const [quality, setQuality] = useState(0.92);
+  const [fileName, setFileName] = useState(() => defaultExportBaseName(photoName));
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const native = isTauriRuntime();
+  const ext = format === 'image/png' ? 'png' : 'jpg';
+  const resolvedFileName = sanitizeExportFileName(fileName, format, defaultExportBaseName(photoName));
 
   const handleRun = async () => {
     setExporting(true);
     setError(null);
     try {
-      await onExport(format, quality);
-      onClose();
+      const outcome = await onExport(format, quality, resolvedFileName);
+      if (outcome !== 'cancelled') {
+        onClose();
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Export failed.');
     } finally {
@@ -41,7 +54,27 @@ export function ExportModal({ photoName, onExport, onClose }: ExportModalProps) 
           </button>
         </div>
 
-        <p className="mt-1 truncate text-[11px] text-neutral-500">{photoName}</p>
+        <p className="mt-1 truncate text-[11px] text-neutral-500">Original: {photoName}</p>
+
+        <div className="mt-4">
+          <label htmlFor="export-file-name" className="block text-xs font-medium text-neutral-300">
+            File name
+          </label>
+          <div className="mt-1.5 flex items-center rounded-md border border-neutral-800 bg-neutral-950 focus-within:border-neutral-500">
+            <input
+              id="export-file-name"
+              type="text"
+              value={fileName}
+              onChange={(e) => setFileName(e.target.value)}
+              placeholder={defaultExportBaseName(photoName)}
+              className="h-9 min-w-0 flex-1 bg-transparent px-3 text-xs text-neutral-100 placeholder:text-neutral-600 focus:outline-none"
+            />
+            <span className="shrink-0 border-l border-neutral-800 px-2.5 text-[11px] font-medium text-neutral-400">
+              .{ext}
+            </span>
+          </div>
+          <p className="mt-1 truncate text-[10px] text-neutral-500">Saves as {resolvedFileName}</p>
+        </div>
 
         <div className="mt-4 flex gap-2">
           <button
@@ -86,8 +119,10 @@ export function ExportModal({ photoName, onExport, onClose }: ExportModalProps) 
           </div>
         )}
 
-        <p className="mt-3 text-[11px] text-neutral-500">
-          Renders full resolution on GPU (clamped to device WebGL2 limit). EXIF metadata is stripped for privacy.
+        <p className="mt-3 text-[11px] leading-relaxed text-neutral-500">
+          {native
+            ? 'Choose save folder and filename in the system picker. Renders full resolution on GPU; EXIF metadata is stripped.'
+            : 'Renders full resolution on GPU (clamped to device WebGL2 limit). EXIF metadata is stripped for privacy.'}
         </p>
 
         {error && (
@@ -108,8 +143,14 @@ export function ExportModal({ photoName, onExport, onClose }: ExportModalProps) 
             disabled={exporting}
             className="flex items-center gap-1.5 rounded-md bg-neutral-100 px-4 py-2 text-xs font-semibold text-black disabled:opacity-50"
           >
-            {exporting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Share2 className="h-3.5 w-3.5" />}
-            <span>{exporting ? 'Rendering…' : 'Save / Share'}</span>
+            {exporting ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : native ? (
+              <FolderDown className="h-3.5 w-3.5" />
+            ) : (
+              <Share2 className="h-3.5 w-3.5" />
+            )}
+            <span>{exporting ? 'Rendering…' : native ? 'Save As…' : 'Save / Share'}</span>
           </button>
         </div>
       </div>

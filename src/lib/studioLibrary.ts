@@ -58,9 +58,43 @@ export function hasPhotoEdits(editState: EditState): boolean {
   );
 }
 
+export interface ImportFailure {
+  name: string;
+  reason: string;
+}
+
+export interface ImportResult {
+  added: StudioPhoto[];
+  failed: ImportFailure[];
+  skipped: number;
+}
+
+export function formatImportError(err: unknown): string {
+  if (err instanceof Error) {
+    return err.message ? `${err.name}: ${err.message}` : err.name;
+  }
+  return String(err);
+}
+
+export function formatImportFailureMessage(failed: ImportFailure[], skipped = 0): string {
+  if (failed.length === 1) {
+    return `Could not import ${failed[0].name} (${failed[0].reason}). Please try again.`;
+  }
+  if (failed.length > 1) {
+    return `Could not import ${failed.length} photos (${failed[0].reason}). Please try again.`;
+  }
+  if (skipped > 0) {
+    return skipped === 1
+      ? 'Unsupported file format. Please choose a JPEG, PNG, or WebP photo.'
+      : `${skipped} unsupported files skipped. Please choose JPEG, PNG, or WebP photos.`;
+  }
+  return '';
+}
+
 export interface StudioLibrary {
   load(): Promise<{ photos: StudioPhoto[]; storedPresets: PresetV1[] }>;
   importFiles(files: File[]): Promise<StudioPhoto[]>;
+  importFilesWithReport(files: File[]): Promise<ImportResult>;
   deletePhotos(ids: string[]): Promise<void>;
   updatePhotoEditState(id: string, editState: EditState): Promise<number>;
   copyEdits(photo: StudioPhoto): CopiedEdits;
@@ -97,13 +131,23 @@ export function createStudioLibrary(
     },
 
     async importFiles(files: File[]) {
+      const result = await this.importFilesWithReport(files);
+      return result.added;
+    },
+
+    async importFilesWithReport(files: File[]) {
       const supported = files.filter((f) => media.isSupportedImageFile(f));
-      if (supported.length === 0) return [];
+      const skipped = files.length - supported.length;
+      if (supported.length === 0) {
+        return { added: [], failed: [], skipped };
+      }
 
       const added: StudioPhoto[] = [];
+      const failed: ImportFailure[] = [];
       for (const file of supported) {
+        let decoded: Awaited<ReturnType<StudioMediaAdapter['decodeImage']>> | null = null;
         try {
-          const decoded = await media.decodeImage(file);
+          decoded = await media.decodeImage(file);
           const now = Date.now();
           const rand =
             typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -121,14 +165,22 @@ export function createStudioLibrary(
             updatedAt: now,
             editState: createDefaultEditState(),
           };
+          const thumbnail = decoded.thumbnail;
           decoded.close();
-          await storage.savePhoto(meta, file, decoded.thumbnail);
+          decoded = null;
+          await storage.savePhoto(meta, file, thumbnail);
           added.push(meta);
         } catch (err) {
-          console.error('Failed to import photo:', file.name, err);
+          decoded?.close();
+          const reason = formatImportError(err);
+          failed.push({ name: file.name, reason });
+          console.error(
+            `Failed to import photo: ${file.name} (${file.type}, ${file.size}b) -> ${reason}`,
+            err
+          );
         }
       }
-      return added.reverse();
+      return { added: added.reverse(), failed, skipped };
     },
 
     deletePhotos(ids: string[]) {

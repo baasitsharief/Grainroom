@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import bundledRaw from './presets/bundled.json';
 import type { PresetV1 } from './types/preset';
 import type { CopiedEdits, EditState, StudioPhoto } from './types/studio';
-import { createStudioLibrary } from './lib/studioLibrary';
+import { createStudioLibrary, formatImportFailureMessage } from './lib/studioLibrary';
 import {
   GEMINI_API_KEY_NAME,
   createSecretStore,
@@ -24,6 +24,7 @@ export default function App() {
   const [copiedEdits, setCopiedEdits] = useState<CopiedEdits | null>(null);
   const [geminiApiKey, setGeminiApiKey] = useState('');
   const [showSettings, setShowSettings] = useState(false);
+  const [importError, setImportError] = useState<string | null>(null);
 
   useEffect(() => {
     void (async () => {
@@ -49,9 +50,14 @@ export default function App() {
   );
 
   const handleImportFiles = async (files: File[]) => {
-    const added = await library.importFiles(files);
+    setImportError(null);
+    const { added, failed, skipped } = await library.importFilesWithReport(files);
     if (added.length > 0) {
       setPhotos((prev) => [...added, ...prev]);
+    }
+    const message = formatImportFailureMessage(failed, added.length === 0 ? skipped : 0);
+    if (message) {
+      setImportError(message);
     }
   };
 
@@ -141,8 +147,10 @@ export default function App() {
         <StudioView
           photos={photos}
           copiedEdits={copiedEdits}
+          importError={importError}
           loadThumbnailBlob={loadThumbnailBlob}
           onImportFiles={handleImportFiles}
+          onDismissImportError={() => setImportError(null)}
           onOpenPhoto={(photo) => setActivePhotoId(photo.id)}
           onDeletePhotos={handleDeletePhotos}
           onCopyEdits={handleCopyEdits}
